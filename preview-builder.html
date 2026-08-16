@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sword of Faith — Dialogue System Preview</title>
+<style>
+/* ============================================================
+   SWORD OF FAITH — Twine Story Stylesheet (Visual Novel Mode)
+   Paste this whole file into Twine's "Story Stylesheet".
+   Pair it with sword-of-faith-engine.js in "Story JavaScript".
+
+   Passages that don't use the .scene wrapper keep the original
+   full-page manuscript look below. Passages that do use it get
+   the background + sprite(s) + dialogue box layout.
+
+   You should not need to edit this file to add new scenes —
+   every scene's background, sprites, speaker, and label come
+   from that passage's own data-scene="{...}" attribute (built
+   either by hand or with the in-story 🛠 Scene Builder).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturCook:wght@700&display=swap');
+
+:root{
+  --parchment: #ECE0C4;
+  --parchment-rgb: 236, 224, 196;
+  --parchment-edge: #D9C596;
+  --ink: #2A2016;
+  --wine: #6E1220;
+  --wine-dark: #430C15;
+  --gold: #B8892B;
+  --gold-bright: #E8C572;
+  --iron: #241C14;
+
+  --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'EB Garamond', 'Georgia', serif;
+  --font-blackletter: 'UnifrakturCook', serif;
+
+  --dialogue-width: 90%;
+  --dialogue-max-width: 980px;
+  --dialogue-max-height: 32vh;
+  --dialogue-opacity: 0.94;
+  --dialogue-radius: 14px;
+
+  --sprite-height: 82vh;
+  --sprite-active-opacity: 1;
+  --sprite-inactive-opacity: 0.4;
+}
+
+/* ============================================================
+   BASE (manuscript mode — passages without a .scene wrapper)
+   ============================================================ */
+html, body, tw-story {
+  background-color: var(--iron);
+  background-image:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%),
+    linear-gradient(180deg, #241b12, #14100b);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+tw-passage {
+  position: relative;
+  display: block;
+  max-width: 720px;
+  margin: 4vh auto;
+  padding: 3.2rem 3.6rem;
+  background: var(--parchment);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 1.12rem;
+  border: 2px solid var(--gold);
+  outline: 8px solid var(--iron);
+  outline-offset: -20px;
+  box-shadow: 0 0 0 1px var(--parchment-edge) inset, 0 25px 60px rgba(0,0,0,0.55);
+}
+tw-passage::before, tw-passage::after {
+  content: "❦"; position: absolute; font-family: var(--font-heading);
+  font-size: 1.4rem; color: var(--gold); opacity: 0.8;
+}
+tw-passage::before { top: 10px; left: 14px; }
+tw-passage::after   { bottom: 10px; right: 14px; transform: rotate(180deg); }
+
+tw-passage h1, tw-passage h2, tw-passage h3 {
+  font-family: var(--font-heading);
+  color: var(--wine-dark);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 0.3rem;
+  margin-top: 2rem;
+}
+tw-passage > p:first-of-type::first-letter {
+  font-family: var(--font-blackletter);
+  font-size: 3.4rem;
+  float: left;
+  line-height: 0.8;
+  padding: 0.05em 0.12em 0 0;
+  color: var(--wine);
+  text-shadow: 1px 1px 0 var(--gold);
+}
+tw-passage hr {
+  border: none; height: 14px; margin: 2.4rem auto; width: 65%;
+  position: relative;
+  background: linear-gradient(90deg, transparent 0%, var(--iron) 10%, var(--iron) 90%, transparent 100%);
+  clip-path: polygon(0% 50%, 8% 25%, 92% 25%, 100% 50%, 92% 75%, 8% 75%);
+}
+tw-passage hr::before { content:""; position:absolute; left:50%; top:50%; width:4px; height:34px; background:var(--gold); transform:translate(-50%,-50%); }
+tw-passage hr::after  { content:""; position:absolute; left:50%; top:50%; width:34px; height:4px; background:var(--gold); transform:translate(-50%,-50%); }
+
+tw-passage a, tw-passage tw-link, .dialogue-box a {
+  font-family: var(--font-heading);
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding: 0 0.15em;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+tw-passage a::before, tw-passage tw-link::before, .dialogue-box a::before {
+  content: "❖ "; color: var(--gold); font-size: 0.8em;
+}
+@keyframes torchFlicker {
+  0%, 100% { text-shadow: 0 0 4px rgba(232,197,114,0.5); }
+  50%      { text-shadow: 0 0 10px rgba(232,197,114,0.9); }
+}
+tw-passage a:hover, tw-passage tw-link:hover, tw-passage a:focus-visible,
+.dialogue-box a:hover, .dialogue-box a:focus-visible {
+  color: var(--gold-bright);
+  border-color: var(--wine);
+  animation: torchFlicker 1.4s ease-in-out infinite;
+  outline: none;
+}
+tw-passage a:visited, .dialogue-box a:visited { color: #8a6a4a; }
+@media (prefers-reduced-motion: reduce) {
+  tw-passage a:hover, .dialogue-box a:hover { animation: none; text-shadow: 0 0 6px rgba(232,197,114,0.8); }
+}
+
+/* ============================================================
+   VISUAL NOVEL MODE — background + sprite(s) + dialogue box
+   ============================================================ */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 35%, rgba(20,15,10,0.55) 100%),
+    var(--scene-bg, linear-gradient(180deg, #2b2f3a, #171313));
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* Any number of sprites can live in here — the engine builds
+   one <img class="sprite"> per entry in a passage's data-scene. */
+.sprite-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sprite {
+  position: absolute;
+  bottom: 0;
+  height: var(--sprite-height);
+  width: auto;
+  object-fit: contain;
+  opacity: var(--sprite-inactive-opacity);
+  filter: grayscale(0.35) brightness(0.75);
+  transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease, left 0.4s ease;
+}
+.sprite.active {
+  opacity: var(--sprite-active-opacity);
+  filter: none;
+  transform: translateY(0) scale(1.015);
+}
+.sprite.pos-center { left: 50%; transform: translateX(-50%); }
+.sprite.pos-center.active { transform: translateX(-50%) scale(1.015); }
+.sprite.pos-left   { left: 8%; }
+.sprite.pos-right  { right: 8%; }
+/* custom percentage positions are set inline by the engine/builder */
+
+.dialogue-box {
+  position: relative;
+  z-index: 2;
+  width: min(var(--dialogue-width), var(--dialogue-max-width));
+  max-height: var(--dialogue-max-height);
+  overflow-y: auto;
+  margin-bottom: 3vh;
+  padding: 1.1rem 1.6rem 1.3rem;
+  background: rgba(var(--parchment-rgb), var(--dialogue-opacity));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.4vw + 0.9rem, 1.15rem);
+  line-height: 1.6;
+  border: 2px solid var(--gold);
+  border-radius: var(--dialogue-radius);
+  box-shadow: 0 0 0 6px var(--iron), 0 0 0 7px var(--parchment-edge), 0 16px 40px rgba(0,0,0,0.55);
+}
+.dialogue-box p { max-width: 66ch; margin: 0 0 0.85rem; }
+.dialogue-box p:last-child { margin-bottom: 0; }
+.dialogue-box a {
+  display: inline-block;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+}
+.dialogue-box::-webkit-scrollbar { width: 8px; }
+.dialogue-box::-webkit-scrollbar-track { background: transparent; }
+.dialogue-box::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+/* ---------- Click-to-continue dialogue stepper (Genshin/Persona-style) ---------- */
+.dialogue-stepper {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  min-height: 4.6em;
+  padding-top: 0.2rem;
+}
+.dialogue-nameplate {
+  position: absolute;
+  top: -1.85rem;
+  left: 0.4rem;
+  background: var(--wine-dark);
+  color: var(--gold-bright);
+  border: 2px solid var(--gold);
+  border-bottom: none;
+  padding: 0.3rem 1.1rem;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dialogue-text {
+  min-height: 3.2em;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.dialogue-continue {
+  position: absolute;
+  right: 0.3rem;
+  bottom: -0.35rem;
+  color: var(--wine);
+  font-size: 0.95rem;
+  opacity: 0;
+}
+.dialogue-continue.show { opacity: 1; animation: sofBounce 1.1s ease-in-out infinite; }
+@keyframes sofBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .dialogue-continue.show { animation: none; }
+}
+
+.choices { animation: none; }
+.choices.revealed { animation: sofFadeIn 0.4s ease; }
+@keyframes sofFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Scene title card — brief, fades on its own, doesn't sit in the dialogue box ---------- */
+.scene-title-card {
+  position: absolute;
+  top: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1vw + 1rem, 1.7rem);
+  color: var(--gold-bright);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.85);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.scene-title-card.show { animation: sofTitleFade 3.6s ease forwards; }
+@keyframes sofTitleFade {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  14%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-title-card.show { animation: sofTitleFadeReduced 3.6s ease forwards; }
+}
+@keyframes sofTitleFadeReduced {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --dialogue-width: 96%;
+    --sprite-height: 68vh;
+  }
+  .dialogue-box { padding: 0.9rem 1rem 1.1rem; }
+  .dialogue-nameplate { font-size: 0.72rem; padding: 0.25rem 0.8rem; }
+}
+
+::selection { background: var(--wine); color: var(--gold-bright); }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--iron); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--wine-dark));
+  border-radius: 6px;
+  border: 2px solid var(--iron);
+}
+
+/* ============================================================
+   SCENE BUILDER — author-only tool, not story content.
+   Deliberately plain/utilitarian so it never reads as "in world."
+   ============================================================ */
+#sof-builder-toggle {
+  position: fixed;
+  bottom: 18px; right: 18px;
+  z-index: 2000;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--iron);
+  color: var(--gold-bright);
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+#sof-builder-toggle:hover { background: var(--wine-dark); }
+
+#sof-builder-panel {
+  position: fixed;
+  bottom: 74px; right: 18px;
+  z-index: 2000;
+  width: 320px;
+  max-height: 78vh;
+  overflow-y: auto;
+  background: #1c1712;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  color: #e8dcc0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.82rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+.sof-builder-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(184,137,43,0.4);
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+}
+.sof-builder-header button {
+  background: none; border: none; color: #e8dcc0; cursor: pointer; font-size: 0.9rem;
+}
+.sof-builder-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.sof-field { display: flex; flex-direction: column; gap: 6px; }
+.sof-field > label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
+.sof-field > label.sof-label-note { text-transform: none; letter-spacing: normal; font-size: 0.7rem; line-height: 1.35; color: #c9b98a; }
+.sof-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: stretch; }
+
+/* one sprite's controls (id/position) + its own drop zone underneath */
+.sof-card {
+  border: 1px solid #4a3c28;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sof-card-top { display: flex; gap: 4px; flex-wrap: wrap; }
+
+#sof-builder-panel input[type="text"],
+#sof-builder-panel select,
+#sof-builder-panel textarea {
+  flex: 1;
+  min-width: 0;
+  background: #2a2119;
+  border: 1px solid #4a3c28;
+  color: #e8dcc0;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  resize: vertical;
+}
+.sof-sprite-custom { max-width: 60px; flex: 0 0 60px; }
+.sof-remove {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid #6a3a3a;
+  color: #d38f8f;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+/* drag-and-drop image zones — used for both backgrounds and sprites */
+.sof-drop {
+  position: relative;
+  flex: 1;
+  min-height: 56px;
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+  background-color: #241c14;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.sof-drop.drag-over { border-color: var(--gold-bright); background-color: #3a2c1c; }
+.sof-drop-label {
+  width: 100%;
+  font-size: 0.68rem;
+  text-align: center;
+  padding: 4px 6px;
+  color: var(--gold-bright);
+  background: rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+.sof-drop.has-image .sof-drop-label { background: rgba(0,0,0,0.6); }
+.sof-drop.loading { opacity: 0.6; }
+.sof-add {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px dashed var(--gold);
+  color: var(--gold-bright);
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+#sof-builder-panel input[type="range"] { width: 100%; }
+
+.sof-checks { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.sof-hint { font-size: 0.72rem; color: #8a7a5c; font-style: italic; }
+.sof-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #e8dcc0;
+  cursor: pointer;
+}
+.sof-check input { accent-color: var(--gold); cursor: pointer; }
+
+/* ---------- dialogue line editor ---------- */
+.sof-line .sof-card-top { align-items: center; gap: 6px; }
+.sof-line-number {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-right: auto;
+}
+.sof-move-up, .sof-move-down {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid #4a3c28;
+  color: #c9b98a;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+}
+.sof-line-text { width: 100%; }
+.sof-line-audio { width: 100%; margin-top: 4px; }
+.sof-line-expressions { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.sof-expr-row { display: flex; align-items: center; gap: 6px; }
+.sof-expr-label {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  color: #c9b98a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 3.5em;
+}
+.sof-expr-drop { min-height: 34px; flex: 1; }
+.sof-expr-drop .sof-drop-label { font-size: 0.62rem; padding: 2px 4px; }
+.sof-builder-actions { display: flex; gap: 8px; }
+.sof-builder-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--wine-dark);
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+.sof-builder-actions button:hover { background: var(--wine); }
+#sof-assets-output,
+#sof-scene-output {
+  width: 100%;
+  background: #14100b;
+  color: #b8892b;
+  border: 1px solid #4a3c28;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  padding: 8px;
+  resize: vertical;
+}
+
+#sof-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+#sof-preview-overlay .scene { position: absolute; inset: 0; }
+.sof-preview-hint {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  border-top: 1px dashed var(--gold);
+  padding-top: 0.6rem;
+  margin-top: 0.6rem !important;
+}
+#sof-preview-close {
+  position: fixed;
+  top: 18px; right: 18px;
+  z-index: 3001;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--iron);
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+
+body { margin: 0; }
+.demo-note {
+  position: fixed; top: 16px; left: 16px; z-index: 2500;
+  font-family: var(--font-body); font-size: 0.8rem; color: rgba(232,224,196,0.8);
+  max-width: 320px; line-height: 1.45;
+  background: rgba(20,16,11,0.6); padding: 10px 12px; border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<script>
+  window.SOF_ASSETS = {"knight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzdGVlbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1YjU0NGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzE3MTIiLz4KPC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI2MCIgcng9IjM0IiByeT0iMzgiIGZpbGw9InVybCgjc3RlZWwpIi8+CjxwYXRoIGQ9Ik01NSA5NSBRMTAwIDcwIDE0NSA5NSBMMTYwIDI2MCBRMTAwIDMwMCA0MCAyNjAgWiIgZmlsbD0idXJsKCNzdGVlbCkiLz4KPHJlY3QgeD0iMzAiIHk9IjE1MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE0MCIgcng9IjEyIiBmaWxsPSJ1cmwoI3N0ZWVsKSIvPgo8cmVjdCB4PSIxNDQiIHk9IjE1MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE0MCIgcng9IjEyIiBmaWxsPSJ1cmwoI3N0ZWVsKSIvPgo8cmVjdCB4PSI3MCIgeT0iMjcwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTgwIiByeD0iMTAiIGZpbGw9InVybCgjc3RlZWwpIi8+CjxyZWN0IHg9IjEwNCIgeT0iMjcwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTgwIiByeD0iMTAiIGZpbGw9InVybCgjc3RlZWwpIi8+CjxyZWN0IHg9Ijk2IiB5PSI5MCIgd2lkdGg9IjgiIGhlaWdodD0iMjMwIiBmaWxsPSIjQjg4OTJCIiBvcGFjaXR5PSIwLjg1Ii8+CjxwYXRoIGQ9Ik0xNTAgMTMwIEwxODUgOTAgTDE5MiAxMDAgTDE2MCAxNDUgWiIgZmlsbD0iI2NmZDZkYSIvPgo8cmVjdCB4PSIxNDAiIHk9IjEyMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjQjg4OTJCIi8+Cjwvc3ZnPg==", "guardian": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyb2JlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2RmZTZlOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhmYTNhYiIvPgo8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjU1IiByeD0iMzAiIHJ5PSIzNCIgZmlsbD0iI2U4ZDliMCIvPgo8cGF0aCBkPSJNNTAgOTAgUTEwMCA2NSAxNTAgOTAgTDE3MCAzMDAgUTEwMCAzNDAgMzAgMzAwIFoiIGZpbGw9InVybCgjcm9iZSkiLz4KPHJlY3QgeD0iOTAiIHk9IjEyMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI0U4QzU3MiIgb3BhY2l0eT0iMC43Ii8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjU1IiByPSI0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRThDNTcyIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNTUiLz4KPHJlY3QgeD0iNjAiIHk9IjM0MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2MCIgcng9IjgiIGZpbGw9IiM4ZmEzYWIiLz4KPHJlY3QgeD0iMTIwIiB5PSIzNDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNjAiIHJ4PSI4IiBmaWxsPSIjOGZhM2FiIi8+Cjwvc3ZnPg=="};
+</script>
+
+<tw-story>
+<tw-passage>
+<div class="demo-note">
+  Working preview of the new dialogue system. Click the box (or press
+  Space/Enter) to advance. Notice: only one line shows at a time, the
+  name tag tells you who's talking, non-speakers dim, and the choices
+  below stay hidden until the lines finish.
+</div>
+
+<div class="scene" data-scene='{"bg": [], "sprites": [{"id": "knight", "src": "knight", "pos": "left", "name": "The Soldier"}, {"id": "guardian", "src": "guardian", "pos": "right", "name": "The Guardian"}], "label": "The Guardian's Threshold"}' data-lines='[{"speaker": "narrator", "text": "The threshold is not a door. It is a silence."}, {"speaker": ["knight", "guardian"], "text": "For one long moment, neither of you moves."}, {"speaker": "guardian", "text": "Another comes bearing the old dream. Tell me, traveler \u2014 do you carry faith, or only the hope of it?"}, {"speaker": "knight", "text": "I have already lost everything I was afraid to lose."}, {"speaker": "narrator", "text": "Click through to the end to see the choices appear."}]'>
+<div class="dialogue-box">
+<div class="choices">
+<p><a href="#">Answer with Faith</a></p>
+<p><a href="#">Answer with Force</a></p>
+</div>
+</div>
+</div>
+</tw-passage>
+</tw-story>
+
+<script>
+/* ============================================================
+   SWORD OF FAITH — Story JavaScript (Engine + Builder)
+   Paste this whole file into Twine's "Story JavaScript" editor.
+
+   DIALOGUE NOW WORKS LIKE A VISUAL NOVEL
+   ------------------------------------------------------------
+   Instead of one long scrolling block of text, a scene's dialogue
+   is a list of LINES. One line shows at a time — name tag, text,
+   a bounce-arrow prompt — and clicking (or tapping, or pressing
+   Space/Enter) advances to the next. Only once every line has
+   been shown do the passage's actual links/choices appear.
+
+   PER-PASSAGE SYNTAX
+   ------------------------------------------------------------
+   <div class="scene"
+        data-scene='{
+          "bg": ["castle"],
+          "sprites": [
+            {"id":"knight","src":"knight","pos":"left","name":"The Soldier"},
+            {"id":"guardian","src":"guardian","pos":"right","name":"The Guardian"}
+          ],
+          "label": "Start",
+          "music": "theme"
+        }'
+        data-lines='[
+          {"speaker":"narrator","text":"The threshold is not a door."},
+          {"speaker":"guardian","text":"Another comes bearing the old dream."},
+          {"speaker":["knight","guardian"],"text":"Neither of you moves."},
+          {"speaker":"knight","text":"I will not fall here.",
+           "sprites":[{"id":"knight","src":"knight_determined"}],
+           "audio":"vow.mp3"}
+        ]'>
+   <div class="dialogue-box">
+     <div class="choices">
+       Your [[Links->Target]] and any (if:)/(set:) macros go here,
+       exactly like before. They stay hidden until the lines above
+       finish playing out.
+     </div>
+   </div>
+   </div>
+
+   - Every sprite in "sprites" needs an "id" (used for speaker
+     matching) and can have a "name" (shown on the tag when they
+     talk — leave it out and the id is shown instead).
+   - A line's "speaker" is a single id, an array of ids (for a
+     shared moment — everyone listed lights up together), or
+     "narrator" (or anything matching no sprite) to dim everyone
+     and show no name tag.
+   - A line can list "sprites" overrides to swap a character's
+     picture for just that line — a cheap way to give different
+     expressions per line without a new scene.
+   - A line's "audio" (optional) is a filename/URL played once
+     when that line appears — a voice blip, a sting, whatever you
+     like. It is NOT drag-and-dropped through the builder (that
+     would bloat the story the same way images used to) — just
+     type a path to a file you host alongside the story.
+   - "label" now shows as a brief fading title card at the top of
+     the scene instead of sitting inside the dialogue box.
+
+   Passages that skip data-lines entirely still work exactly like
+   before — nothing is hidden, nothing steps, it's a normal Twine
+   passage. Add data-lines only where you want the VN-style flow.
+   ============================================================ */
+
+(function () {
+  'use strict';
+  if (window.__sofEngineLoaded) return;
+  window.__sofEngineLoaded = true;
+
+  /* ---------- Speaker dimming (single id or several at once) ---------- */
+  window.setSpeaker = function (ids) {
+    var active = Array.isArray(ids) ? ids : [ids];
+    document.querySelectorAll('.sprite[data-speaker]').forEach(function (el) {
+      el.classList.toggle('active', active.indexOf(el.getAttribute('data-speaker')) !== -1);
+    });
+  };
+
+  /* ---------- Asset registry, loaded from the SOF Assets passage ---------- */
+  window.SOF_ASSETS = window.SOF_ASSETS || {};
+
+  function loadAssetsFromPassage() {
+    var el = document.querySelector('tw-passagedata[name="SOF Assets"]');
+    if (!el) return;
+    (el.textContent || '').split('\n').forEach(function (line) {
+      var trimmed = line.trim();
+      if (!trimmed || trimmed.indexOf('#') === 0 || trimmed.indexOf('//') === 0) return;
+      var i = trimmed.indexOf(':');
+      if (i === -1) return;
+      var key = trimmed.slice(0, i).trim();
+      var value = trimmed.slice(i + 1).trim();
+      if (key && value) window.SOF_ASSETS[key] = value;
+    });
+  }
+
+  function resolveAsset(value) {
+    if (!value) return value;
+    return Object.prototype.hasOwnProperty.call(window.SOF_ASSETS, value)
+      ? window.SOF_ASSETS[value]
+      : value;
+  }
+
+  /* ---------- Scene renderer: background + sprite roster + title card + music ---------- */
+  function buildBg(bg) {
+    if (!bg) return 'none';
+    var layers = (Array.isArray(bg) ? bg : [bg]).filter(Boolean);
+    if (!layers.length) return 'none';
+    return layers.map(function (src) { return "url('" + resolveAsset(src) + "')"; }).join(', ');
+  }
+
+  function buildSpriteEl(s) {
+    var img = document.createElement('img');
+    img.className = 'sprite';
+    img.alt = '';
+    img.src = resolveAsset(s.src) || '';
+    if (s.id) img.setAttribute('data-speaker', s.id);
+    if (s.pos === 'left' || s.pos === 'center' || s.pos === 'right') {
+      img.classList.add('pos-' + s.pos);
+    } else if (typeof s.pos === 'string' && s.pos.trim() !== '') {
+      img.style.left = s.pos;
+      img.style.transform = 'translateX(-50%)';
+    } else {
+      img.classList.add('pos-center');
+    }
+    return img;
+  }
+
+  function playMusic(name) {
+    if (!name) return;
+    if (typeof window.A === 'undefined') return;
+    if (window.__sofCurrentMusic === name) return;
+    try {
+      if (window.__sofCurrentMusic) window.A.track(window.__sofCurrentMusic).stop();
+      window.A.track(name).loop(true).play();
+      window.__sofCurrentMusic = name;
+    } catch (e) {
+      console.warn('Sword of Faith: could not play music track "' + name + '".', e);
+    }
+  }
+
+  function showTitleCard(scene, text) {
+    if (!text) return;
+    var card = scene.querySelector(':scope > .scene-title-card');
+    if (!card) {
+      card = document.createElement('div');
+      card.className = 'scene-title-card';
+      scene.appendChild(card);
+    }
+    card.textContent = text;
+    card.classList.remove('show');
+    void card.offsetWidth; // restart the animation even if the same label repeats
+    card.classList.add('show');
+  }
+
+  function applyScene(scene) {
+    var raw = scene.getAttribute('data-scene');
+    if (!raw) return null;
+    var data;
+    try { data = JSON.parse(raw); }
+    catch (e) { console.warn('Sword of Faith: data-scene on this passage is not valid JSON.', e); return null; }
+
+    try {
+      var bgCss = buildBg(data.bg);
+      if (bgCss && bgCss !== 'none') scene.style.setProperty('--scene-bg', bgCss);
+      else scene.style.removeProperty('--scene-bg');
+
+      var layer = scene.querySelector(':scope > .sprite-layer');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'sprite-layer';
+        scene.insertBefore(layer, scene.firstChild);
+      }
+      layer.innerHTML = '';
+      (data.sprites || []).forEach(function (s) { layer.appendChild(buildSpriteEl(s)); });
+
+      var box = scene.querySelector(':scope > .dialogue-box');
+      if (box) {
+        if (data.width)   box.style.setProperty('--dialogue-width', data.width);
+        if (data.opacity != null) box.style.setProperty('--dialogue-opacity', data.opacity);
+      }
+
+      showTitleCard(scene, data.label);
+      if (data.speaker) window.setSpeaker(data.speaker); // only for scenes with no data-lines
+      playMusic(data.music);
+      return data;
+    } catch (e) {
+      console.error('Sword of Faith: failed to render this scene.', e);
+      return null;
+    }
+  }
+
+  /* ---------- Dialogue stepper: one line at a time, click/tap/Space to continue ---------- */
+  function initDialogue(scene, sceneData) {
+    var raw = scene.getAttribute('data-lines');
+    if (!raw) return;
+    var lines;
+    try { lines = JSON.parse(raw); }
+    catch (e) { console.warn('Sword of Faith: data-lines on this passage is not valid JSON.', e); return; }
+    if (!Array.isArray(lines) || !lines.length) return;
+
+    var box = scene.querySelector(':scope > .dialogue-box');
+    if (!box) return;
+    var choices = box.querySelector(':scope > .choices');
+    if (choices) choices.style.display = 'none';
+
+    var rosterMap = {};
+    ((sceneData && sceneData.sprites) || []).forEach(function (s) { rosterMap[s.id] = s; });
+
+    var stepper = document.createElement('div');
+    stepper.className = 'dialogue-stepper';
+    stepper.innerHTML =
+      '<div class="dialogue-nameplate"></div>' +
+      '<div class="dialogue-text"></div>' +
+      '<div class="dialogue-continue">\u25BC</div>';
+    box.insertBefore(stepper, choices || box.firstChild);
+
+    var nameplate = stepper.querySelector('.dialogue-nameplate');
+    var textEl = stepper.querySelector('.dialogue-text');
+    var continueEl = stepper.querySelector('.dialogue-continue');
+
+    var index = -1;
+    var typingTimer = null;
+    var fullText = '';
+
+    function displayName(speaker) {
+      var ids = Array.isArray(speaker) ? speaker : [speaker];
+      var names = ids.map(function (id) {
+        var s = rosterMap[id];
+        if (!s) return null; // "narrator" or any unmatched id shows no tag
+        return s.name || s.id;
+      }).filter(Boolean);
+      return names.join(' & ');
+    }
+
+    function applyLineSpriteOverrides(line) {
+      (line.sprites || []).forEach(function (ov) {
+        var img = scene.querySelector('.sprite[data-speaker="' + ov.id + '"]');
+        if (img && ov.src) img.src = resolveAsset(ov.src);
+      });
+    }
+
+    function playLineAudio(line) {
+      if (!line.audio) return;
+      try {
+        var a = new Audio(resolveAsset(line.audio));
+        a.play().catch(function () {}); // ignore autoplay-blocked errors
+      } catch (e) { /* not fatal — dialogue keeps working without sound */ }
+    }
+
+    function showLine(i) {
+      var line = lines[i] || {};
+      continueEl.classList.remove('show');
+      applyLineSpriteOverrides(line);
+      window.setSpeaker(line.speaker || 'narrator');
+      var name = displayName(line.speaker);
+      nameplate.textContent = name || '';
+      nameplate.style.display = name ? '' : 'none';
+      playLineAudio(line);
+
+      fullText = line.text || '';
+      textEl.textContent = '';
+      clearInterval(typingTimer);
+      var pos = 0;
+      typingTimer = setInterval(function () {
+        pos++;
+        textEl.textContent = fullText.slice(0, pos);
+        if (pos >= fullText.length) {
+          clearInterval(typingTimer);
+          typingTimer = null;
+          continueEl.classList.add('show');
+        }
+      }, 18);
+    }
+
+    function advance() {
+      if (typingTimer) {
+        clearInterval(typingTimer);
+        typingTimer = null;
+        textEl.textContent = fullText;
+        continueEl.classList.add('show');
+        return;
+      }
+      index++;
+      if (index >= lines.length) {
+        stepper.remove();
+        document.removeEventListener('keydown', onKey);
+        if (choices) {
+          choices.style.display = '';
+          choices.classList.add('revealed');
+        }
+        return;
+      }
+      showLine(index);
+    }
+
+    function onKey(e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance(); }
+    }
+
+    stepper.addEventListener('click', advance);
+    document.addEventListener('keydown', onKey);
+    advance();
+  }
+
+  function initScenes(root) {
+    (root || document).querySelectorAll('.scene[data-scene]').forEach(function (scene) {
+      var data = applyScene(scene);
+      initDialogue(scene, data);
+    });
+  }
+
+  function startWatching() {
+    loadAssetsFromPassage();
+    initScenes();
+    var target = document.querySelector('tw-story') || document.body;
+    if (!target) return;
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        m.addedNodes && m.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) return;
+          if (node.matches && node.matches('.scene[data-scene]')) {
+            var data = applyScene(node);
+            initDialogue(node, data);
+          }
+          if (node.querySelectorAll) {
+            node.querySelectorAll('.scene[data-scene]').forEach(function (scene) {
+              var data = applyScene(scene);
+              initDialogue(scene, data);
+            });
+          }
+        });
+      });
+    });
+    observer.observe(target, { childList: true, subtree: true });
+    try {
+      if (window.jQuery) window.jQuery(document).on(':passagedisplay', function () { initScenes(); });
+    } catch (e) { /* MutationObserver above already covers us */ }
+  }
+
+  function onReady(fn) {
+    if (document.body) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  onReady(startWatching);
+
+  /* ============================================================
+     Scene Builder panel (author tool, not story content)
+     ============================================================ */
+  function fileToOptimizedDataUrl(file, maxDim, cb) {
+    if (!file || file.type.indexOf('image/') !== 0) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.max(1, Math.round(img.naturalWidth * scale));
+        var h = Math.max(1, Math.round(img.naturalHeight * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        var out;
+        try { out = canvas.toDataURL('image/webp', 0.85); }
+        catch (e) { out = canvas.toDataURL('image/png'); }
+        cb(out, file.name);
+      };
+      img.onerror = function () { cb(reader.result, file.name); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function makeDropZone(maxDim, onLoaded) {
+    var zone = document.createElement('div');
+    zone.className = 'sof-drop';
+    zone.innerHTML =
+      '<input type="file" accept="image/*" hidden>' +
+      '<span class="sof-drop-label">Drop image or click</span>';
+    var input = zone.querySelector('input');
+
+    zone.addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () {
+      if (input.files[0]) handleFile(input.files[0]);
+    });
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', function () { zone.classList.remove('drag-over'); });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleFile(file);
+    });
+
+    function handleFile(file) {
+      zone.classList.add('loading');
+      zone.querySelector('.sof-drop-label').textContent = 'Compressing…';
+      fileToOptimizedDataUrl(file, maxDim, function (dataUrl, name) {
+        zone.classList.remove('loading');
+        zone.dataset.src = dataUrl;
+        zone.style.backgroundImage = "url('" + dataUrl + "')";
+        zone.classList.add('has-image');
+        zone.querySelector('.sof-drop-label').textContent = name;
+        if (onLoaded) onLoaded(dataUrl, name);
+      });
+    }
+    return zone;
+  }
+
+  function slug(name) {
+    return name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+  }
+
+  function buildPanel() {
+    var toggle = document.createElement('button');
+    toggle.id = 'sof-builder-toggle';
+    toggle.type = 'button';
+    toggle.title = 'Scene Builder';
+    toggle.textContent = '🛠';
+    document.body.appendChild(toggle);
+
+    var panel = document.createElement('div');
+    panel.id = 'sof-builder-panel';
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="sof-builder-header"><span>Scene Builder</span>' +
+      '<button type="button" id="sof-builder-close">\u2715</button></div>' +
+      '<div class="sof-builder-body">' +
+
+      '<div class="sof-field"><label>Background layer(s)</label>' +
+      '<div id="sof-bg-list"></div>' +
+      '<button type="button" class="sof-add" id="sof-add-bg">+ Add background layer</button></div>' +
+
+      '<div class="sof-field"><label>Sprites (the cast for this scene)</label>' +
+      '<div id="sof-sprite-list"></div>' +
+      '<button type="button" class="sof-add" id="sof-add-sprite">+ Add sprite</button></div>' +
+
+      '<div class="sof-field"><label>Passage label (optional, shown as a fading title card)</label>' +
+      '<input id="sof-label" type="text" placeholder="e.g. Quest 1"></div>' +
+
+      '<div class="sof-field"><label>Scene music (optional, needs HAL)</label>' +
+      '<input id="sof-music" type="text" placeholder="name from hal.tracks"></div>' +
+
+      '<div class="sof-field"><label>Dialogue width <span id="sof-width-val">90%</span></label>' +
+      '<input id="sof-width" type="range" min="50" max="100" value="90"></div>' +
+
+      '<div class="sof-field"><label>Dialogue opacity <span id="sof-opacity-val">97%</span></label>' +
+      '<input id="sof-opacity" type="range" min="30" max="100" value="97"></div>' +
+
+      '<div class="sof-field"><label>Dialogue lines (shown one at a time, click to continue)</label>' +
+      '<div id="sof-line-list"></div>' +
+      '<button type="button" class="sof-add" id="sof-add-line">+ Add line</button></div>' +
+
+      '<div class="sof-builder-actions">' +
+      '<button type="button" id="sof-preview">Preview</button>' +
+      '<button type="button" id="sof-copy">Generate snippets</button></div>' +
+
+      '<div class="sof-field"><label class="sof-label-note">① New images — paste into a passage named exactly "SOF Assets"</label>' +
+      '<textarea id="sof-assets-output" readonly rows="4" placeholder="Appears here after Generate snippets."></textarea></div>' +
+
+      '<div class="sof-field"><label class="sof-label-note">② This scene — paste into the passage (fill in the [[Links]] inside .choices yourself)</label>' +
+      '<textarea id="sof-scene-output" readonly rows="8" placeholder="Appears here after Generate snippets."></textarea></div>' +
+
+      '</div>';
+    document.body.appendChild(panel);
+
+    var overlay = document.createElement('div');
+    overlay.id = 'sof-preview-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="scene" id="sof-preview-scene">' +
+      '<div class="dialogue-box"><div class="choices"><p class="sof-preview-hint">End of preview — your real [[links]] go here.</p></div></div></div>' +
+      '<button type="button" id="sof-preview-close">Close preview \u2715</button>';
+    document.body.appendChild(overlay);
+
+    var bgList = panel.querySelector('#sof-bg-list');
+    var spriteList = panel.querySelector('#sof-sprite-list');
+    var lineList = panel.querySelector('#sof-line-list');
+    var sessionAssets = {};
+
+    function spriteIds() {
+      return Array.from(spriteList.querySelectorAll('.sof-sprite-id')).map(function (i) { return i.value.trim(); }).filter(Boolean);
+    }
+
+    // ---- refresh every line's speaker checkboxes + expression drop-zones
+    // whenever the sprite roster changes (id added/removed/renamed) ----
+    function refreshAllLineRosters() {
+      lineList.querySelectorAll('.sof-line').forEach(refreshLineRoster);
+    }
+
+    function refreshLineRoster(lineEl) {
+      var ids = spriteIds();
+      var checksWrap = lineEl.querySelector('.sof-line-speakers');
+      var checkedBefore = Array.from(checksWrap.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      var narratorWasChecked = checksWrap.querySelector('input[value="narrator"]');
+      narratorWasChecked = narratorWasChecked ? narratorWasChecked.checked : (checkedBefore.length === 0);
+
+      var html = '<label class="sof-check"><input type="radio" name="narrator-' + lineEl.dataset.uid + '" class="sof-narrator-check" value="narrator"' + (narratorWasChecked ? ' checked' : '') + '> Narrator</label>';
+      html += ids.map(function (id) {
+        var checked = checkedBefore.indexOf(id) !== -1 && !narratorWasChecked ? ' checked' : '';
+        return '<label class="sof-check"><input type="checkbox" class="sof-speaker-check" value="' + id + '"' + checked + '> ' + id + '</label>';
+      }).join('');
+      checksWrap.innerHTML = html;
+
+      checksWrap.querySelector('.sof-narrator-check').addEventListener('change', function () {
+        checksWrap.querySelectorAll('.sof-speaker-check').forEach(function (c) { c.checked = false; });
+      });
+      checksWrap.querySelectorAll('.sof-speaker-check').forEach(function (c) {
+        c.addEventListener('change', function () {
+          if (c.checked) checksWrap.querySelector('.sof-narrator-check').checked = false;
+        });
+      });
+
+      // expression drop-zones, one per current roster sprite
+      var exprWrap = lineEl.querySelector('.sof-line-expressions');
+      exprWrap.innerHTML = '';
+      ids.forEach(function (id) {
+        var row = document.createElement('div');
+        row.className = 'sof-expr-row';
+        var label = document.createElement('span');
+        label.className = 'sof-expr-label';
+        label.textContent = id + ':';
+        row.appendChild(label);
+        var zone = makeDropZone(1100, function () { /* stored via dataset, read at collect time */ });
+        zone.classList.add('sof-expr-drop');
+        zone.dataset.forId = id;
+        row.appendChild(zone);
+        exprWrap.appendChild(row);
+      });
+    }
+
+    var lineUid = 0;
+    function addLine() {
+      var el = document.createElement('div');
+      el.className = 'sof-line sof-card';
+      el.dataset.uid = String(lineUid++);
+      el.innerHTML =
+        '<div class="sof-card-top">' +
+        '<span class="sof-line-number"></span>' +
+        '<button type="button" class="sof-move-up" title="Move up">\u25B2</button>' +
+        '<button type="button" class="sof-move-down" title="Move down">\u25BC</button>' +
+        '<button type="button" class="sof-remove">\u2715</button>' +
+        '</div>' +
+        '<div class="sof-line-speakers sof-checks"></div>' +
+        '<textarea class="sof-line-text" rows="2" placeholder="What this line says..."></textarea>' +
+        '<input type="text" class="sof-line-audio" placeholder="audio file/URL (optional)">' +
+        '<div class="sof-line-expressions"></div>';
+
+      el.querySelector('.sof-remove').onclick = function () { el.remove(); renumberLines(); };
+      el.querySelector('.sof-move-up').onclick = function () {
+        var prev = el.previousElementSibling;
+        if (prev) lineList.insertBefore(el, prev);
+        renumberLines();
+      };
+      el.querySelector('.sof-move-down').onclick = function () {
+        var next = el.nextElementSibling;
+        if (next) lineList.insertBefore(next, el);
+        renumberLines();
+      };
+
+      lineList.appendChild(el);
+      refreshLineRoster(el);
+      renumberLines();
+    }
+
+    function renumberLines() {
+      Array.from(lineList.querySelectorAll('.sof-line')).forEach(function (el, i) {
+        el.querySelector('.sof-line-number').textContent = 'Line ' + (i + 1);
+      });
+    }
+
+    function addBgRow() {
+      var row = document.createElement('div');
+      row.className = 'sof-card';
+      var top = document.createElement('div');
+      top.className = 'sof-card-top';
+      top.innerHTML =
+        '<input type="text" class="sof-bg-key" placeholder="key (e.g. castle)">' +
+        '<button type="button" class="sof-remove">\u2715</button>';
+      top.querySelector('.sof-remove').onclick = function () { row.remove(); };
+      var zone = makeDropZone(1600, function (dataUrl, name) {
+        var key = row.querySelector('.sof-bg-key');
+        if (!key.value.trim()) key.value = slug(name);
+      });
+      row.appendChild(top);
+      row.appendChild(zone);
+      bgList.appendChild(row);
+    }
+
+    function addSpriteRow() {
+      var row = document.createElement('div');
+      row.className = 'sof-sprite-row sof-card';
+      var top = document.createElement('div');
+      top.className = 'sof-card-top';
+      top.innerHTML =
+        '<input type="text" class="sof-sprite-id" placeholder="id (e.g. knight)">' +
+        '<input type="text" class="sof-sprite-name" placeholder="display name (optional)">' +
+        '<select class="sof-sprite-pos">' +
+        '<option value="left">left</option><option value="center" selected>center</option>' +
+        '<option value="right">right</option><option value="custom">custom %</option></select>' +
+        '<input type="text" class="sof-sprite-custom" placeholder="35%" hidden>' +
+        '<button type="button" class="sof-remove">\u2715</button>';
+
+      var idInput = top.querySelector('.sof-sprite-id');
+      var posSelect = top.querySelector('.sof-sprite-pos');
+      var customInput = top.querySelector('.sof-sprite-custom');
+      idInput.addEventListener('input', refreshAllLineRosters);
+      posSelect.addEventListener('change', function () {
+        customInput.hidden = posSelect.value !== 'custom';
+      });
+      top.querySelector('.sof-remove').onclick = function () { row.remove(); refreshAllLineRosters(); };
+
+      var zone = makeDropZone(1100, function (dataUrl, name) {
+        if (!idInput.value.trim()) idInput.value = slug(name);
+        refreshAllLineRosters();
+      });
+      row.appendChild(top);
+      row.appendChild(zone);
+      spriteList.appendChild(row);
+      refreshAllLineRosters();
+    }
+
+    panel.querySelector('#sof-add-bg').onclick = addBgRow;
+    panel.querySelector('#sof-add-sprite').onclick = addSpriteRow;
+    panel.querySelector('#sof-add-line').onclick = addLine;
+    // starts empty on purpose — nothing to delete before you begin
+
+    var widthInput = panel.querySelector('#sof-width');
+    var opacityInput = panel.querySelector('#sof-opacity');
+    widthInput.addEventListener('input', function () { panel.querySelector('#sof-width-val').textContent = widthInput.value + '%'; });
+    opacityInput.addEventListener('input', function () { panel.querySelector('#sof-opacity-val').textContent = opacityInput.value + '%'; });
+
+    function collectSprites() {
+      var sprites = [];
+      spriteList.querySelectorAll('.sof-sprite-row').forEach(function (row) {
+        var id = row.querySelector('.sof-sprite-id').value.trim();
+        var src = row.querySelector('.sof-drop').dataset.src;
+        if (!id || !src) return;
+        sessionAssets[id] = src;
+        var pos = row.querySelector('.sof-sprite-pos').value;
+        if (pos === 'custom') pos = row.querySelector('.sof-sprite-custom').value.trim() || '50%';
+        var name = row.querySelector('.sof-sprite-name').value.trim();
+        var sprite = { id: id, src: id, pos: pos };
+        if (name) sprite.name = name;
+        sprites.push(sprite);
+      });
+      return sprites;
+    }
+
+    function collectLines() {
+      return Array.from(lineList.querySelectorAll('.sof-line')).map(function (el) {
+        var narrator = el.querySelector('.sof-narrator-check');
+        var checked = Array.from(el.querySelectorAll('.sof-speaker-check:checked')).map(function (c) { return c.value; });
+        var speaker = (narrator && narrator.checked) || !checked.length ? 'narrator' : (checked.length === 1 ? checked[0] : checked);
+
+        var line = { speaker: speaker, text: el.querySelector('.sof-line-text').value.trim() };
+
+        var audio = el.querySelector('.sof-line-audio').value.trim();
+        if (audio) line.audio = audio;
+
+        var overrides = [];
+        el.querySelectorAll('.sof-expr-drop').forEach(function (zone) {
+          if (zone.dataset.src) {
+            var key = zone.dataset.forId + '-expr-' + Math.random().toString(36).slice(2, 7);
+            sessionAssets[key] = zone.dataset.src;
+            overrides.push({ id: zone.dataset.forId, src: key });
+          }
+        });
+        if (overrides.length) line.sprites = overrides;
+
+        return line;
+      }).filter(function (l) { return l.text; });
+    }
+
+    function collectData() {
+      var bg = [];
+      bgList.querySelectorAll('.sof-card').forEach(function (row) {
+        var key = row.querySelector('.sof-bg-key').value.trim();
+        var src = row.querySelector('.sof-drop').dataset.src;
+        if (key && src) { sessionAssets[key] = src; bg.push(key); }
+      });
+
+      var data = {
+        bg: bg,
+        sprites: collectSprites(),
+        label: panel.querySelector('#sof-label').value.trim(),
+        width: widthInput.value + '%',
+        opacity: (Number(opacityInput.value) / 100).toFixed(2)
+      };
+      var music = panel.querySelector('#sof-music').value.trim();
+      if (music) data.music = music;
+      return { scene: data, lines: collectLines() };
+    }
+
+    function collectPreviewData() {
+      var out = collectData();
+      var preview = JSON.parse(JSON.stringify(out));
+      preview.scene.bg = preview.scene.bg.map(function (k) { return sessionAssets[k] || k; });
+      preview.scene.sprites = preview.scene.sprites.map(function (s) {
+        return Object.assign({}, s, { src: sessionAssets[s.id] || s.src });
+      });
+      preview.lines = preview.lines.map(function (line) {
+        var l = Object.assign({}, line);
+        if (l.sprites) l.sprites = l.sprites.map(function (ov) {
+          return Object.assign({}, ov, { src: sessionAssets[ov.src] || ov.src });
+        });
+        return l;
+      });
+      return preview;
+    }
+
+    function renderPreview() {
+      var out = collectPreviewData();
+      var scene = overlay.querySelector('#sof-preview-scene');
+      scene.querySelectorAll('.dialogue-stepper').forEach(function (s) { s.remove(); });
+      var choices = scene.querySelector('.choices');
+      if (choices) choices.style.display = 'none';
+      scene.setAttribute('data-scene', JSON.stringify(out.scene));
+      scene.setAttribute('data-lines', JSON.stringify(out.lines));
+      var data = applyScene(scene);
+      initDialogue(scene, data);
+    }
+
+    panel.addEventListener('input', function () { if (!overlay.hidden) renderPreview(); });
+    panel.addEventListener('click', function () { if (!overlay.hidden) setTimeout(renderPreview, 0); });
+
+    panel.querySelector('#sof-preview').onclick = function () { overlay.hidden = false; renderPreview(); };
+    overlay.querySelector('#sof-preview-close').onclick = function () { overlay.hidden = true; };
+
+    panel.querySelector('#sof-copy').onclick = function () {
+      var out = collectData();
+
+      var assetLines = Object.keys(sessionAssets).map(function (key) {
+        return key + ': ' + sessionAssets[key];
+      });
+      panel.querySelector('#sof-assets-output').value = assetLines.length
+        ? assetLines.join('\n')
+        : '(no new dropped images in this scene — nothing to add)';
+
+      var sceneSnippet =
+        '<div class="scene" data-scene=\'' + JSON.stringify(out.scene) + '\' data-lines=\'' + JSON.stringify(out.lines) + '\'>\n' +
+        '<div class="dialogue-box">\n' +
+        '<div class="choices">\n' +
+        'Your [[Links->Target]] and any (if:)/(set:) macros go here.\n' +
+        '</div>\n' +
+        '</div>\n' +
+        '</div>';
+      panel.querySelector('#sof-scene-output').value = sceneSnippet;
+
+      try { navigator.clipboard.writeText(sceneSnippet); } catch (e) { /* textareas are there as a manual fallback */ }
+    };
+
+    toggle.onclick = function () { panel.hidden = !panel.hidden; };
+    panel.querySelector('#sof-builder-close').onclick = function () { panel.hidden = true; };
+  }
+
+  onReady(function () {
+    try { buildPanel(); } catch (e) { console.error('Sword of Faith: Scene Builder failed to load.', e); }
+  });
+})();
+
+</script>
+</body>
+</html>

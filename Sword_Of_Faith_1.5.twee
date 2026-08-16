@@ -1,0 +1,1156 @@
+:: StoryTitle
+Sword Of Faith
+
+
+:: StoryData
+{
+  "ifid": "334AB909-3BE0-4103-9E5F-B6517F2DC67A",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Prologue",
+  "zoom": 1
+}
+
+
+:: Prologue {"position":"800,225","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_prologue.jpg"], "sprites": [], "label": "Prologue \u2014 The Age of Despair", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "For centuries the realm knew only peace."}, {"speaker": "narrator", "text": "Its people called it the Age of Grace \u2014 an age unscarred, unbroken, safe beneath a crown that had never once known war."}, {"speaker": "narrator", "text": "Children were born and grew old beneath the same untroubled sky. Harvests came without fail."}, {"speaker": "narrator", "text": "The old stories of monsters and ruin were just that: stories, told by firelight, half-believed, mostly beloved."}, {"speaker": "narrator", "text": "That age is ash now."}, {"speaker": "narrator", "text": "From lands no map remembers, the Hollow Host came without warning and without mercy \u2014 a tide of ruin older than memory."}, {"speaker": "narrator", "text": "No horn sounded before it. No scout returned to describe it."}, {"speaker": "narrator", "text": "It was simply, suddenly, everywhere at once, the way a shadow is everywhere at once when the last candle finally gutters out."}, {"speaker": "narrator", "text": "Village by village, the dark swallowed the realm. Cities that had stood a thousand years fell in a single night."}, {"speaker": "narrator", "text": "Kingdoms bent their knees to nothing, because nothing was exactly what the Host offered in return for surrender."}, {"speaker": "narrator", "text": "The old stories stopped being firelight comfort and became the only thing anyone had left to hold onto."}, {"speaker": "narrator", "text": "One story more than any other: that somewhere beyond the reach of the dark, a blade of pure and undying faith slept, waiting for a hand willing enough \u2014 and foolish enough \u2014 to wake it."}, {"speaker": "narrator", "text": "Hope did not die all at once. It died the way embers do \u2014 quietly, and then all at once."}, {"speaker": "narrator", "text": "Until only four soldiers stood between the Hollow Host and the last banner of the kingdom.", "audio": "sfx/horde_omen.mp3"}]'>
+<div class="dialogue-box">
+<div class="choices">
+[[The last stand begins->Start]]
+</div>
+</div>
+</div>
+
+:: Start {"position":"800,350","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_start.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}, {"id": "comrade", "src": "comrade.png", "pos": "right", "name": "The Fallen"}], "label": "Act I \u2014 The Last Battlefield", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "Four stood where the banner of the kingdom was planted."}, {"speaker": "narrator", "text": "Four who had sworn, in the old ceremonial way, to break before they bent."}, {"speaker": "narrator", "text": "The Hollow Host did not care for oaths. It never had."}, {"speaker": "narrator", "text": "The eldest of you fell first \u2014 the one who had trained the other three, who had a scar for every year of service and a joke for every scar."}, {"speaker": "comrade", "text": "It doesn\u2019t stop... it never stops...", "audio": "sfx/comrade_fall_1.mp3"}, {"speaker": "narrator", "text": "He goes down still gripping his blade, and the ash does not even pause to notice."}, {"speaker": "narrator", "text": "The second follows him into the dark only moments later \u2014 the quiet one, who prayed before every battle and had, this once, run out of prayers."}, {"speaker": "comrade", "text": "Forgive me. I believed... too late.", "audio": "sfx/comrade_fall_2.mp3"}, {"speaker": "narrator", "text": "The third does not fall so much as simply stop \u2014 the youngest of you, who had laughed at the old legends around every campfire, who is not laughing now."}, {"speaker": "narrator", "text": "Their silence afterward is somehow louder than the screaming of the Host all around you."}, {"speaker": ["knight", "comrade"], "text": "You remember, for one unbearable heartbeat, every fire the four of you ever sat around together \u2014 every joke, every prayer, every laugh at a bedtime story about a sword that was never supposed to matter."}, {"speaker": "narrator", "text": "Only one remains standing amid the ash and the dead."}, {"speaker": "knight", "text": "I will not fall here. Not while the old tale still breathes.", "audio": "sfx/vow.mp3"}, {"speaker": "narrator", "text": "An old tale, half-forgotten even by the priests who once told it \u2014 that somewhere beyond the ruined roads, a blade of pure faith still waits for a hand worthy enough to wake it. The Sword of Faith."}, {"speaker": "narrator", "text": "A children\u2019s story. A soldier\u2019s last resort."}, {"speaker": "narrator", "text": "You sheathe what remains of your broken blade, kneel just long enough to close the eyes of the comrade nearest you, and rise."}, {"speaker": "narrator", "text": "You do not look back at the battlefield again. You cannot afford to."}, {"speaker": "narrator", "text": "Ahead of you, the ruined roads stretch out toward a legend the world stopped believing in \u2014 and you start walking, because standing still, now, would be its own kind of surrender."}]'>
+<div class="dialogue-box">
+<div class="choices">
+[[Begin the Journey->Quest1]]
+</div>
+</div>
+</div>
+
+:: Quest1 {"position":"800,475","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_crossroads.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "center", "name": "The Soldier"}], "label": "Quest 1 \u2014 Paths Untraveled", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "Days pass before the road finally forks beneath a sky the color of old bruises \u2014 the kind of sky that no longer remembers what blue looked like."}, {"speaker": "narrator", "text": "To the west, barely visible past a ridge of dead trees, a spire of black stone marks a library the world forgot."}, {"speaker": "narrator", "text": "A tomb of pages older than the kingdom itself, sealed away long before the Hollow Host ever had a name."}, {"speaker": "narrator", "text": "To the east, impossibly, a forest hums with a light that should not exist in a dying world \u2014 the last grove still touched by grace."}, {"speaker": "narrator", "text": "Neither road promises the sword outright. Both promise an answer, if you have the stomach left to hear it."}, {"speaker": "narrator", "text": "You are not entirely sure, standing here, that you do. You go anyway."}]'>
+<div class="dialogue-box">
+<div class="choices">
+[[Enter the Library->Library]]
+
+[[Enter the Forest->Forest]]
+</div>
+</div>
+</div>
+
+:: Library {"position":"700,600","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_library.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}], "label": "The Drowned Library", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "Dust does not settle here. It only waits, suspended in the dead air like the whole room is holding its breath."}, {"speaker": "narrator", "text": "Shelves taller than any hall you\u2019ve ever stood in lean against one another like old soldiers too tired to fall, and too stubborn to lie down."}, {"speaker": "narrator", "text": "Your torchlight barely reaches the ceiling. You are not sure the ceiling wants to be seen."}, {"speaker": "narrator", "text": "Most of the books have long since rotted past reading. But some pages hold, protected by whatever quiet magic first sealed this place away."}, {"speaker": "narrator", "text": "One reads, in a hand far older than the kingdom\u2019s oldest scripture:"}, {"speaker": "narrator", "text": "...and the Guardian shall test not the sword-arm, but the soul that dares to lift it..."}, {"speaker": "narrator", "text": "A second, scrawled in the margin by some later, more frightened reader:"}, {"speaker": "narrator", "text": "...faith answered is a gift. Faith demanded is a theft. The Guardian knows the difference, even when we do not..."}, {"speaker": "narrator", "text": "It is not much. Certainly not a map, and not a promise."}, {"speaker": "narrator", "text": "But it is enough to walk on \u2014 and after three graves and a hundred miles of ash, enough is more than you expected to find."}]'>
+<div class="dialogue-box">
+<div class="choices">
+(set: $faith to 1)
+
+[[Continue->Quest2]]
+</div>
+</div>
+</div>
+
+:: Forest {"position":"875,600","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_forest.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}], "label": "The Grove of Grace", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "The trees here still remember starlight, somehow, though the sky above them has forgotten how to give it."}, {"speaker": "narrator", "text": "Spirits older than the kingdom\u2019s first stone drift between the trunks like breath on cold glass \u2014 not hostile, not welcoming, only watching."}, {"speaker": "narrator", "text": "You walk slowly. Something about this place makes speed feel like an insult."}, {"speaker": "narrator", "text": "Somewhere among the roots, a voice that is not quite a voice brushes against your thoughts, more felt than heard:"}, {"speaker": "narrator", "text": "Faith is not the absence of fear. It is what you carry anyway, once the fear has already taken everything else."}, {"speaker": "narrator", "text": "You stop walking. You are not sure the words were meant for you specifically. It does not matter \u2014 you hear them either way, and you do not think you will forget them."}, {"speaker": "narrator", "text": "The grove gives you nothing you can hold in your hands. No page, no relic, no proof."}, {"speaker": "narrator", "text": "But you leave it lighter than you arrived \u2014 lighter than you have felt since the battlefield."}]'>
+<div class="dialogue-box">
+<div class="choices">
+(set: $faith to 2)
+
+[[Continue->Quest2]]
+</div>
+</div>
+</div>
+
+:: Quest2 {"position":"700,725","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_guardian_trial.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}, {"id": "guardian", "src": "guardian.png", "pos": "right", "name": "The Guardian"}], "label": "Quest 2 \u2014 The Guardian\u2019s Threshold", "music": "guardian"}' data-lines='[{"speaker": "narrator", "text": "The threshold, when you finally reach it, is not a door. It is a silence."}, {"speaker": "narrator", "text": "A stillness so complete you can hear your own oath echoing back at you from stone that has no business having an echo at all."}, {"speaker": "narrator", "text": "Then the stone is no longer only stone."}, {"speaker": ["knight", "guardian"], "text": "For one long moment, neither of you moves. You take the measure of something ancient and patient and utterly unhurried."}, {"speaker": ["knight", "guardian"], "text": "It takes the measure of you in far less time than it takes you to draw your next breath."}, {"speaker": "guardian", "text": "Another comes bearing the old dream.", "audio": "sfx/guardian_voice_1.mp3"}, {"speaker": "guardian", "text": "Tell me, traveler \u2014 do you carry faith, or only the hope of it?"}, {"speaker": "guardian", "text": "Many have stood exactly where you stand now believing the two were the same thing. Few of them left this threshold at all."}, {"speaker": "narrator", "text": "The choice is yours. The Guardian does not care how you answer, or how quickly, or how eloquently. Only that you do \u2014 and that whatever you choose, you mean it."}]'>
+<div class="dialogue-box">
+<div class="choices">
+[[Answer with Faith->Faith]]
+
+[[Answer with Force->Force]]
+</div>
+</div>
+</div>
+
+:: Faith {"position":"625,850","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_guardian_trial.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}, {"id": "guardian", "src": "guardian.png", "pos": "right", "name": "The Guardian"}], "label": "The Guardian\u2019s Grace", "music": "guardian"}' data-lines='[{"speaker": "narrator", "text": "The Guardian does not test your blade. It tests the dark behind your eyes \u2014 the dark you have been carrying, unspoken, since the battlefield."}, {"speaker": "narrator", "text": "Illusions rise around you, patient and merciless: every comrade you failed to save, replayed in exquisite, unbearable detail."}, {"speaker": "narrator", "text": "Every wall you couldn\u2019t hold. Every night on the long road here when you doubted the old tale was even true."}, {"speaker": "knight", "text": "I have already lost everything I was afraid to lose. I have nothing left for you to take from me."}, {"speaker": "knight", "text": "You\u2019ll have to find another way to test what\u2019s left."}, {"speaker": "narrator", "text": "The illusions do not break, exactly. They simply... stop mattering, the way a nightmare stops mattering the instant you remember you are allowed to wake up."}, {"speaker": "narrator", "text": "The silence that follows is different from the silence before. Softer, somehow. Earned."}, {"speaker": ["knight", "guardian"], "text": "Something passes between you in that stillness \u2014 not words yet, just recognition, one exhausted faith acknowledging another."}, {"speaker": "guardian", "text": "Then you have already passed.", "audio": "sfx/guardian_relief.mp3"}, {"speaker": "guardian", "text": "Rise. The Sword of Faith has waited a very long while for a hand that will not waver when it matters most."}, {"speaker": "narrator", "text": "The blade the Guardian offers you is lighter than it has any right to be, and warmer, as though it has been waiting for your hand specifically."}]'>
+<div class="dialogue-box">
+<div class="choices">
+(set: $sword to "true")
+
+[[Continue->Quest3]]
+</div>
+</div>
+</div>
+
+:: Force {"position":"775,850","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_guardian_trial.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}, {"id": "guardian", "src": "guardian.png", "pos": "right", "name": "The Guardian"}], "label": "The Guardian\u2019s Doubt", "music": "guardian"}' data-lines='[{"speaker": "narrator", "text": "You do not wait for the illusions to finish forming before you answer them. You cut through them \u2014 every ghost, every doubt, every echo of every failure."}, {"speaker": "narrator", "text": "It feels, for a moment, like winning."}, {"speaker": "knight", "text": "I don\u2019t need permission to be worthy. I need a sword."}, {"speaker": "knight", "text": "That\u2019s all. That\u2019s all I came for."}, {"speaker": "narrator", "text": "The illusions fall, every last one of them. But something in the silence afterward feels hollow in a way the fight itself didn\u2019t."}, {"speaker": ["knight", "guardian"], "text": "The Guardian studies you for a long moment before it speaks again, and the quiet between you is not the same kind of quiet that follows faith answered."}, {"speaker": "guardian", "text": "Strength without faith is a blade with no edge.", "audio": "sfx/guardian_disappointed.mp3"}, {"speaker": "guardian", "text": "You did not fail the trial. You simply never let it finish asking its question."}, {"speaker": "guardian", "text": "Take what you have earned here. It will have to be enough \u2014 I hope, for your sake, that it is."}, {"speaker": "narrator", "text": "The sword the Guardian offers is heavier than it looks, and colder than a blade forged for a righteous cause has any right to be."}]'>
+<div class="dialogue-box">
+<div class="choices">
+(set: $sword to "weak")
+
+[[Continue->Quest3]]
+</div>
+</div>
+</div>
+
+:: Quest3 {"position":"625,975","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_final_battle.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "center", "name": "The Soldier"}], "label": "Quest 3 \u2014 The Road Back to Ruin", "music": "battle"}' data-lines='[{"speaker": "narrator", "text": "The road back is shorter than the road out. Ruin has a way of finding you faster than hope ever did."}, {"speaker": "narrator", "text": "Smoke marks the horizon long before the kingdom\u2019s last banners come into view \u2014 banners that, impossibly, still refuse to fall."}, {"speaker": "narrator", "text": "The Hollow Host has not finished its work here. Not yet."}, {"speaker": "narrator", "text": "Somewhere in that dying light, the Monster King waits \u2014 the mind behind the endless tide itself, the will that will not let the dark rest."}, {"speaker": "narrator", "text": "You grip whatever you carry back from the Guardian\u2019s threshold, and for the length of one long breath, you let yourself feel the full weight of it."}, {"speaker": "narrator", "text": "Then you decide, once and for all, how this ends."}]'>
+<div class="dialogue-box">
+<div class="choices">
+[[Protect the Kingdom->Protect]]
+
+[[Attack the Monster King->Attack]]
+</div>
+</div>
+</div>
+
+:: Protect {"position":"575,1100","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_battlefield_defense.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "center", "name": "The Soldier"}], "label": "The Last Wall", "music": "battle"}' data-lines='[{"speaker": "narrator", "text": "You choose the wall over the blade \u2014 to hold what remains standing, rather than reach for whatever might end this all in one desperate stroke."}, {"speaker": "narrator", "text": "There will be time to end things, you tell yourself, once there is still something left worth ending them for."}, {"speaker": "narrator", "text": "You do not know, yet, whether that choice was courage, or fear wearing courage\u2019s face so convincingly that even you can\u2019t tell the difference anymore."}]'>
+<div class="dialogue-box">
+<div class="choices">
+(if: $sword is "true")[
+The Sword of Faith does not seem to care which it was. It answers anyway, blazing through the failing line like the last banner remembered, all at once, what it was originally raised for. The wall holds.
+
+[[Ending: Savior of the World->TrueEnding]]
+]
+
+(else:)[
+The incomplete sword holds the line, but only just. It is not enough to end this fight outright. It is enough, barely, to survive it.
+
+[[Ending: Honorable Hero->HeroEnding]]
+]
+</div>
+</div>
+</div>
+
+:: Attack {"position":"687.5,1100","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_charge.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "left", "name": "The Soldier"}, {"id": "monster_king", "src": "monster_king.png", "pos": "right", "name": "The Monster King"}], "label": "The Final Charge", "music": "battle"}' data-lines='[{"speaker": "narrator", "text": "You choose the blade over the wall. If this ends today, you decide, it ends by your hand, at the source, or it does not end at all."}, {"speaker": "monster_king", "text": "Another faithful fool. I have unmade a thousand of you.", "audio": "sfx/monster_king_voice_1.mp3"}, {"speaker": "monster_king", "text": "Soldiers, priests, kings who thought their crowns meant something."}, {"speaker": "monster_king", "text": "Tell me what makes you different, before I unmake you too."}, {"speaker": "knight", "text": "Nothing. Nothing makes me different."}, {"speaker": "knight", "text": "I just happen to be the one standing here."}, {"speaker": ["knight", "monster_king"], "text": "The two of you close the distance between you all at once, and for one suspended heartbeat the entire battlefield seems to hold still."}]'>
+<div class="dialogue-box">
+<div class="choices">
+(if: $sword is "true")[
+The Sword of Faith answers before you even finish the thought — light where there should only be ash. The Monster King's hunger meets something it has never once had to reckon with.
+
+[[Ending: Honorable Hero->HeroEnding]]
+]
+
+(else:)[
+The incomplete sword falters exactly when it matters most — a candle guttering in the one moment it needed, more than any other, to stay lit.
+
+[[Ending: Age of Darkness->BadEnding]]
+]
+</div>
+</div>
+</div>
+
+:: HeroEnding {"position":"650,1225","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_hero_ending.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "center", "name": "The Soldier"}], "label": "\ud83d\udee1 Hero Ending \u2014 The Cost of Almost", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "The Monster King falls. Not shattered, not unmade the way the old tale promised \u2014 simply, finally, defeated."}, {"speaker": "narrator", "text": "The horde, leaderless, scatters into whatever dark first birthed it, and does not come back."}, {"speaker": "narrator", "text": "The kingdom stands. Barely."}, {"speaker": "knight", "text": "We won."}, {"speaker": "knight", "text": "That has to be enough. It has to be."}, {"speaker": "narrator", "text": "They do not call you a legend. They call you what you actually are \u2014 a soldier who lived when three others didn\u2019t."}, {"speaker": "narrator", "text": "It is not the ending the old campfire tale promised. It is, all things considered, the one you got."}]'>
+<div class="dialogue-box">
+<div class="choices">
+THE END
+</div>
+</div>
+</div>
+
+:: BadEnding {"position":"800,1225","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_bad_ending.jpg"], "sprites": [{"id": "monster_king", "src": "monster_king.png", "pos": "center", "name": "The Monster King"}], "label": "\ud83d\udc80 Bad Ending \u2014 The Age of Ash"}' data-lines='[{"speaker": "narrator", "text": "The incomplete sword shatters at the one moment it needed, more than any other, to hold."}, {"speaker": "monster_king", "text": "Faith without conviction. It was never going to be enough.", "audio": "sfx/monster_king_voice_2.mp3"}, {"speaker": "monster_king", "text": "You are not the first to make this mistake, traveler. You will not be the last."}, {"speaker": "narrator", "text": "The last banner falls. The Hollow Host does not celebrate \u2014 only continues, the way the dark always continues once nothing remains to hold it back."}, {"speaker": "narrator", "text": "The tale of the Sword of Faith is not told again, around any fire, by anyone."}]'>
+<div class="dialogue-box">
+<div class="choices">
+THE END
+</div>
+</div>
+</div>
+
+:: TrueEnding {"position":"500,1225","size":"100,100"}
+<div class="scene" data-scene='{"bg": ["scene_true_ending.jpg"], "sprites": [{"id": "knight", "src": "knight.png", "pos": "center", "name": "The Soldier"}], "label": "\ud83c\udfc6 True Ending \u2014 The Age of Faith Restored", "music": "theme"}' data-lines='[{"speaker": "narrator", "text": "The Sword of Faith does not merely defeat the Monster King. It unmakes the dark he was made from \u2014 root and remembrance both."}, {"speaker": "narrator", "text": "The silence that follows is unlike any silence the battlefield has held in longer than you have been alive. It feels, for the first time in longer than you can remember, like rest."}, {"speaker": "knight", "text": "It was never the sword. It was choosing to believe it could be enough \u2014 even when nothing else was, and no one else agreed.", "audio": "sfx/true_ending_line.mp3"}, {"speaker": "narrator", "text": "The kingdom does not simply survive this. It remembers, slowly, how to hope again."}, {"speaker": "narrator", "text": "The King kneels before you himself, and speaks the one title the Age of Despair had very nearly erased from memory entirely:"}, {"speaker": "narrator", "text": "Savior of the World."}, {"speaker": "narrator", "text": "You think, standing there, of four soldiers who once swore to break before they bent. Three of them did not get the chance to see this moment."}]'>
+<div class="dialogue-box">
+<div class="choices">
+THE END
+</div>
+</div>
+</div>
+
+
+:: SOF Assets {"position":"50,150","size":"100,100"}
+This passage is read directly by the Scene Builder's output — it is never linked to and the player never sees it.
+
+One dropped image per line, in the form:
+key: data:image/webp;base64,....
+
+Example (delete before use):
+knight: data:image/webp;base64,AAAA....
+
+:: hal.tracks {"position":"50,50","size":"100,100"}
+theme: ./audio/theme.mp3, ./audio/theme.ogg
+guardian: ./audio/guardian.mp3, ./audio/guardian.ogg
+battle: ./audio/battle.mp3, ./audio/battle.ogg
+
+:: StoryScript [script]
+/* ============================================================
+   SWORD OF FAITH — Story JavaScript (Engine + Builder)
+   Paste this whole file into Twine's "Story JavaScript" editor.
+   Do this once — it then works across every passage.
+
+   WHERE IMAGE DATA LIVES (read this first)
+   ------------------------------------------------------------
+   Dropped images do NOT live in this file. They live in a
+   passage you create named exactly:
+
+       SOF Assets
+
+   Nothing links to it and the player never sees it — it's just
+   storage. One line per image:
+
+       knight: data:image/webp;base64,AAAA....
+       castle: data:image/webp;base64,BBBB....
+
+   The Scene Builder (see below) writes these lines for you; you
+   just paste them into that passage. This keeps this JS file a
+   constant, short length no matter how much art you add — only
+   the SOF Assets passage grows.
+
+   IF YOU ALSO WANT MUSIC (optional):
+   HAL (Harlowe Audio Library) is a separate, free third-party
+   library — grab it yourself from:
+     https://github.com/ChapelR/harlowe-audio/releases/tag/v2.3.0
+   Paste harlowe-audio.min.js ABOVE this file in Story JavaScript,
+   and harlowe-audio.min.css into Story Stylesheet. Define tracks
+   in a passage named "hal.tracks" (a template is included). Then
+   any scene's "music" key will play that track automatically.
+
+   WHAT'S IN HERE
+   --------------
+   1. setSpeaker(id)       — lights up who's talking, dims the rest.
+                             Accepts one id ('knight') or several
+                             at once (['knight','guardian']) for
+                             moments where more than one character
+                             is "in" the scene together.
+   2. Asset loading         — reads the SOF Assets passage once at
+                              startup into an in-memory lookup.
+   3. Scene renderer        — reads one data-scene="{...}" attribute
+                              per passage and builds the background,
+                              sprite(s), label, and music for you.
+   4. Scene Builder panel   — an on-screen 🛠 tool. Drag an image
+                              onto a drop zone; it's auto-compressed
+                              and you get a line to paste into
+                              SOF Assets, plus the scene snippet to
+                              paste into the passage. Starts empty.
+
+   PER-PASSAGE SYNTAX
+   ------------------------------------------------------------
+   <div class="scene" data-scene='{
+     "bg": ["castle"],
+     "sprites": [{"id":"knight","src":"knight","pos":"center"},
+                 {"id":"guardian","src":"guardian","pos":"right"}],
+     "speaker": ["knight","guardian"],
+     "label": "Start",
+     "music": "theme"
+   }'>
+   <div class="dialogue-box">
+   Your normal passage text and [[Links->Target]] go here.
+   </div>
+   </div>
+
+   - "bg" / a sprite's "src" can be a short key from SOF Assets
+     (recommended), or a plain filename/URL/data-uri directly —
+     the engine tries the registry first, falls back to treating
+     the value as a literal path.
+   - "bg" takes an array — stack layers (e.g. ["sky","castle"])
+     for depth.
+   - "speaker" can be a single id (a string) or several at once
+     (an array) — every sprite whose id is listed lights up;
+     everyone else dims. Leave it as "narrator" (or any id that
+     matches no sprite) to dim everyone evenly.
+   - "music" (optional) is a track name from hal.tracks. Repeating
+     the same name as the previous scene won't restart it.
+   ============================================================ */
+
+(function () {
+  'use strict';
+  if (window.__sofEngineLoaded) return;
+  window.__sofEngineLoaded = true;
+
+  /* ---------- 1. Speaker dimming (now multi-speaker) ---------- */
+  window.setSpeaker = function (ids) {
+    var active = Array.isArray(ids) ? ids : [ids];
+    document.querySelectorAll('.sprite[data-speaker]').forEach(function (el) {
+      el.classList.toggle('active', active.indexOf(el.getAttribute('data-speaker')) !== -1);
+    });
+  };
+
+  /* ---------- 2. Asset registry, loaded from the SOF Assets passage ---------- */
+  window.SOF_ASSETS = window.SOF_ASSETS || {};
+
+  function loadAssetsFromPassage() {
+    var el = document.querySelector('tw-passagedata[name="SOF Assets"]');
+    if (!el) return;
+    (el.textContent || '').split('\n').forEach(function (line) {
+      var trimmed = line.trim();
+      if (!trimmed || trimmed.indexOf('#') === 0 || trimmed.indexOf('//') === 0) return;
+      var i = trimmed.indexOf(':');
+      if (i === -1) return;
+      var key = trimmed.slice(0, i).trim();
+      var value = trimmed.slice(i + 1).trim();
+      if (key && value) window.SOF_ASSETS[key] = value;
+    });
+  }
+
+  function resolveAsset(value) {
+    if (!value) return value;
+    return Object.prototype.hasOwnProperty.call(window.SOF_ASSETS, value)
+      ? window.SOF_ASSETS[value]
+      : value; // not a registered key — treat it as a literal filename/URL/data-uri
+  }
+
+  /* ---------- 3. Scene renderer ---------- */
+  function buildBg(bg) {
+    if (!bg) return 'none';
+    var layers = (Array.isArray(bg) ? bg : [bg]).filter(Boolean);
+    if (!layers.length) return 'none';
+    return layers.map(function (src) { return "url('" + resolveAsset(src) + "')"; }).join(', ');
+  }
+
+  function buildSpriteEl(s) {
+    var img = document.createElement('img');
+    img.className = 'sprite';
+    img.alt = '';
+    img.src = resolveAsset(s.src) || '';
+    if (s.id) img.setAttribute('data-speaker', s.id);
+    if (s.pos === 'left' || s.pos === 'center' || s.pos === 'right') {
+      img.classList.add('pos-' + s.pos);
+    } else if (typeof s.pos === 'string' && s.pos.trim() !== '') {
+      img.style.left = s.pos;
+      img.style.transform = 'translateX(-50%)';
+    } else {
+      img.classList.add('pos-center');
+    }
+    return img;
+  }
+
+  function playMusic(name) {
+    if (!name) return;
+    if (typeof window.A === 'undefined') return; // HAL not installed — silently skip
+    if (window.__sofCurrentMusic === name) return; // already playing, leave it alone
+    try {
+      if (window.__sofCurrentMusic) window.A.track(window.__sofCurrentMusic).stop();
+      window.A.track(name).loop(true).play();
+      window.__sofCurrentMusic = name;
+    } catch (e) {
+      console.warn('Sword of Faith: could not play music track "' + name + '". Check HAL is installed and this track is in hal.tracks.', e);
+    }
+  }
+
+  function applyScene(scene) {
+    var raw = scene.getAttribute('data-scene');
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); }
+    catch (e) { console.warn('Sword of Faith: data-scene on this passage is not valid JSON.', e); return; }
+
+    try {
+      var bgCss = buildBg(data.bg);
+      if (bgCss && bgCss !== 'none') scene.style.setProperty('--scene-bg', bgCss);
+      else scene.style.removeProperty('--scene-bg');
+
+      var layer = scene.querySelector(':scope > .sprite-layer');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'sprite-layer';
+        scene.insertBefore(layer, scene.firstChild);
+      }
+      layer.innerHTML = '';
+      (data.sprites || []).forEach(function (s) { layer.appendChild(buildSpriteEl(s)); });
+
+      var box = scene.querySelector(':scope > .dialogue-box');
+      if (box) {
+        var label = box.querySelector('.passage-label');
+        if (data.label) {
+          if (!label) {
+            label = document.createElement('p');
+            label.className = 'passage-label';
+            box.insertBefore(label, box.firstChild);
+          }
+          label.textContent = data.label;
+        } else if (label) {
+          label.remove();
+        }
+        if (data.width)  box.style.setProperty('--dialogue-width', data.width);
+        if (data.height) box.style.setProperty('--dialogue-max-height', data.height);
+        if (data.opacity != null) box.style.setProperty('--dialogue-opacity', data.opacity);
+      }
+
+      window.setSpeaker(data.speaker || 'narrator');
+      playMusic(data.music);
+    } catch (e) {
+      console.error('Sword of Faith: failed to render this scene.', e);
+    }
+  }
+
+  function initScenes(root) {
+    (root || document).querySelectorAll('.scene[data-scene]').forEach(applyScene);
+  }
+
+  function startWatching() {
+    loadAssetsFromPassage();
+    initScenes();
+    var target = document.querySelector('tw-story') || document.body;
+    if (!target) return;
+    var observer = new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        m.addedNodes && m.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) return;
+          if (node.matches && node.matches('.scene[data-scene]')) applyScene(node);
+          if (node.querySelectorAll) node.querySelectorAll('.scene[data-scene]').forEach(applyScene);
+        });
+      });
+    });
+    observer.observe(target, { childList: true, subtree: true });
+    try {
+      if (window.jQuery) window.jQuery(document).on(':passagedisplay', function () { initScenes(); });
+    } catch (e) { /* ignore — MutationObserver above already covers us */ }
+  }
+
+  function onReady(fn) {
+    if (document.body) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  onReady(startWatching);
+
+  /* ---------- 4. Scene Builder panel (author tool, not story content) ---------- */
+  function fileToOptimizedDataUrl(file, maxDim, cb) {
+    if (!file || file.type.indexOf('image/') !== 0) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.max(1, Math.round(img.naturalWidth * scale));
+        var h = Math.max(1, Math.round(img.naturalHeight * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        var out;
+        try { out = canvas.toDataURL('image/webp', 0.85); }
+        catch (e) { out = canvas.toDataURL('image/png'); }
+        cb(out, file.name);
+      };
+      img.onerror = function () { cb(reader.result, file.name); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function makeDropZone(maxDim, onLoaded) {
+    var zone = document.createElement('div');
+    zone.className = 'sof-drop';
+    zone.innerHTML =
+      '<input type="file" accept="image/*" hidden>' +
+      '<span class="sof-drop-label">Drop image or click</span>';
+    var input = zone.querySelector('input');
+
+    zone.addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () {
+      if (input.files[0]) handleFile(input.files[0]);
+    });
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', function () { zone.classList.remove('drag-over'); });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleFile(file);
+    });
+
+    function handleFile(file) {
+      zone.classList.add('loading');
+      zone.querySelector('.sof-drop-label').textContent = 'Compressing…';
+      fileToOptimizedDataUrl(file, maxDim, function (dataUrl, name) {
+        zone.classList.remove('loading');
+        zone.dataset.src = dataUrl;
+        zone.style.backgroundImage = "url('" + dataUrl + "')";
+        zone.classList.add('has-image');
+        zone.querySelector('.sof-drop-label').textContent = name;
+        if (onLoaded) onLoaded(dataUrl, name);
+      });
+    }
+    return zone;
+  }
+
+  function buildPanel() {
+    var toggle = document.createElement('button');
+    toggle.id = 'sof-builder-toggle';
+    toggle.type = 'button';
+    toggle.title = 'Scene Builder';
+    toggle.textContent = '🛠';
+    document.body.appendChild(toggle);
+
+    var panel = document.createElement('div');
+    panel.id = 'sof-builder-panel';
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="sof-builder-header"><span>Scene Builder</span>' +
+      '<button type="button" id="sof-builder-close">\u2715</button></div>' +
+      '<div class="sof-builder-body">' +
+
+      '<div class="sof-field"><label>Background layer(s)</label>' +
+      '<div id="sof-bg-list"></div>' +
+      '<button type="button" class="sof-add" id="sof-add-bg">+ Add background layer</button></div>' +
+
+      '<div class="sof-field"><label>Sprites</label>' +
+      '<div id="sof-sprite-list"></div>' +
+      '<button type="button" class="sof-add" id="sof-add-sprite">+ Add sprite</button></div>' +
+
+      '<div class="sof-field"><label>Speaking now (check any that apply)</label>' +
+      '<div id="sof-speaker-checks" class="sof-checks"><span class="sof-hint">Add a sprite above first.</span></div></div>' +
+
+      '<div class="sof-field"><label>Passage label (optional)</label>' +
+      '<input id="sof-label" type="text" placeholder="e.g. Quest 1"></div>' +
+
+      '<div class="sof-field"><label>Music track (optional, needs HAL)</label>' +
+      '<input id="sof-music" type="text" placeholder="name from hal.tracks"></div>' +
+
+      '<div class="sof-field"><label>Dialogue width <span id="sof-width-val">78%</span></label>' +
+      '<input id="sof-width" type="range" min="40" max="100" value="78"></div>' +
+
+      '<div class="sof-field"><label>Dialogue height <span id="sof-height-val">42vh</span></label>' +
+      '<input id="sof-height" type="range" min="20" max="70" value="42"></div>' +
+
+      '<div class="sof-field"><label>Dialogue opacity <span id="sof-opacity-val">97%</span></label>' +
+      '<input id="sof-opacity" type="range" min="30" max="100" value="97"></div>' +
+
+      '<div class="sof-builder-actions">' +
+      '<button type="button" id="sof-preview">Preview</button>' +
+      '<button type="button" id="sof-copy">Generate snippets</button></div>' +
+
+      '<div class="sof-field"><label class="sof-label-note">① New images — paste into a passage named exactly "SOF Assets" (create it once if you haven\u2019t already)</label>' +
+      '<textarea id="sof-assets-output" readonly rows="4" placeholder="Appears here after Generate snippets."></textarea></div>' +
+
+      '<div class="sof-field"><label class="sof-label-note">② This scene — paste into the passage</label>' +
+      '<textarea id="sof-scene-output" readonly rows="6" placeholder="Appears here after Generate snippets."></textarea></div>' +
+
+      '</div>';
+    document.body.appendChild(panel);
+
+    var overlay = document.createElement('div');
+    overlay.id = 'sof-preview-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="scene" id="sof-preview-scene">' +
+      '<div class="dialogue-box"></div></div>' +
+      '<button type="button" id="sof-preview-close">Close preview \u2715</button>';
+    document.body.appendChild(overlay);
+
+    var bgList = panel.querySelector('#sof-bg-list');
+    var spriteList = panel.querySelector('#sof-sprite-list');
+    var speakerChecks = panel.querySelector('#sof-speaker-checks');
+    var sessionAssets = {};
+
+    function refreshSpeakerOptions() {
+      var checkedBefore = Array.from(speakerChecks.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      var ids = Array.from(spriteList.querySelectorAll('.sof-sprite-id')).map(function (i) { return i.value.trim(); }).filter(Boolean);
+      if (!ids.length) {
+        speakerChecks.innerHTML = '<span class="sof-hint">Add a sprite above first.</span>';
+        return;
+      }
+      speakerChecks.innerHTML = ids.map(function (id) {
+        var checked = checkedBefore.indexOf(id) !== -1 ? ' checked' : '';
+        return '<label class="sof-check"><input type="checkbox" value="' + id + '"' + checked + '> ' + id + '</label>';
+      }).join('');
+    }
+
+    function addBgRow() {
+      var row = document.createElement('div');
+      row.className = 'sof-card';
+      var top = document.createElement('div');
+      top.className = 'sof-card-top';
+      top.innerHTML =
+        '<input type="text" class="sof-bg-key" placeholder="key (e.g. castle)">' +
+        '<button type="button" class="sof-remove">\u2715</button>';
+      top.querySelector('.sof-remove').onclick = function () { row.remove(); };
+      var zone = makeDropZone(1600, function (dataUrl, name) {
+        var key = row.querySelector('.sof-bg-key');
+        if (!key.value.trim()) key.value = name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+      });
+      row.appendChild(top);
+      row.appendChild(zone);
+      bgList.appendChild(row);
+    }
+
+    function addSpriteRow() {
+      var row = document.createElement('div');
+      row.className = 'sof-sprite-row sof-card';
+      var top = document.createElement('div');
+      top.className = 'sof-card-top';
+      top.innerHTML =
+        '<input type="text" class="sof-sprite-id" placeholder="id (e.g. knight)">' +
+        '<select class="sof-sprite-pos">' +
+        '<option value="left">left</option><option value="center" selected>center</option>' +
+        '<option value="right">right</option><option value="custom">custom %</option></select>' +
+        '<input type="text" class="sof-sprite-custom" placeholder="35%" hidden>' +
+        '<button type="button" class="sof-remove">\u2715</button>';
+
+      var idInput = top.querySelector('.sof-sprite-id');
+      var posSelect = top.querySelector('.sof-sprite-pos');
+      var customInput = top.querySelector('.sof-sprite-custom');
+      idInput.addEventListener('input', refreshSpeakerOptions);
+      posSelect.addEventListener('change', function () {
+        customInput.hidden = posSelect.value !== 'custom';
+      });
+      top.querySelector('.sof-remove').onclick = function () { row.remove(); refreshSpeakerOptions(); };
+
+      var zone = makeDropZone(1100, function (dataUrl, name) {
+        if (!idInput.value.trim()) idInput.value = name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+        refreshSpeakerOptions();
+      });
+      row.appendChild(top);
+      row.appendChild(zone);
+      spriteList.appendChild(row);
+      refreshSpeakerOptions();
+    }
+
+    panel.querySelector('#sof-add-bg').onclick = addBgRow;
+    panel.querySelector('#sof-add-sprite').onclick = addSpriteRow;
+    // deliberately starts empty — nothing to delete before you begin
+
+    var widthInput = panel.querySelector('#sof-width');
+    var heightInput = panel.querySelector('#sof-height');
+    var opacityInput = panel.querySelector('#sof-opacity');
+    widthInput.addEventListener('input', function () { panel.querySelector('#sof-width-val').textContent = widthInput.value + '%'; });
+    heightInput.addEventListener('input', function () { panel.querySelector('#sof-height-val').textContent = heightInput.value + 'vh'; });
+    opacityInput.addEventListener('input', function () { panel.querySelector('#sof-opacity-val').textContent = opacityInput.value + '%'; });
+
+    function getSpeaker() {
+      var checked = Array.from(speakerChecks.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      if (!checked.length) return 'narrator';
+      return checked.length === 1 ? checked[0] : checked;
+    }
+
+    function collectData() {
+      var bg = [];
+      bgList.querySelectorAll('.sof-card').forEach(function (row) {
+        var key = row.querySelector('.sof-bg-key').value.trim();
+        var src = row.querySelector('.sof-drop').dataset.src;
+        if (key && src) { sessionAssets[key] = src; bg.push(key); }
+      });
+
+      var sprites = [];
+      spriteList.querySelectorAll('.sof-sprite-row').forEach(function (row) {
+        var id = row.querySelector('.sof-sprite-id').value.trim();
+        var src = row.querySelector('.sof-drop').dataset.src;
+        if (!id || !src) return;
+        sessionAssets[id] = src;
+        var pos = row.querySelector('.sof-sprite-pos').value;
+        if (pos === 'custom') pos = row.querySelector('.sof-sprite-custom').value.trim() || '50%';
+        sprites.push({ id: id, src: id, pos: pos });
+      });
+
+      var data = {
+        bg: bg,
+        sprites: sprites,
+        speaker: getSpeaker(),
+        label: panel.querySelector('#sof-label').value.trim(),
+        width: widthInput.value + '%',
+        height: heightInput.value + 'vh',
+        opacity: (Number(opacityInput.value) / 100).toFixed(2)
+      };
+      var music = panel.querySelector('#sof-music').value.trim();
+      if (music) data.music = music;
+      return data;
+    }
+
+    function collectPreviewData() {
+      var data = collectData();
+      var preview = JSON.parse(JSON.stringify(data));
+      preview.bg = preview.bg.map(function (k) { return sessionAssets[k] || k; });
+      preview.sprites = preview.sprites.map(function (s) {
+        return Object.assign({}, s, { src: sessionAssets[s.id] || s.src });
+      });
+      return preview;
+    }
+
+    function renderPreview() {
+      var data = collectPreviewData();
+      var scene = overlay.querySelector('#sof-preview-scene');
+      scene.setAttribute('data-scene', JSON.stringify(data));
+      applyScene(scene);
+      var box = scene.querySelector('.dialogue-box');
+      if (!box.querySelector('.sof-preview-hint')) {
+        var hint = document.createElement('p');
+        hint.className = 'sof-preview-hint';
+        hint.textContent = 'Live preview — your real passage text and [[links]] go in the actual passage; this is just a stand-in.';
+        box.appendChild(hint);
+      }
+    }
+
+    panel.addEventListener('input', function () { if (!overlay.hidden) renderPreview(); });
+    panel.addEventListener('click', function () { if (!overlay.hidden) setTimeout(renderPreview, 0); });
+
+    panel.querySelector('#sof-preview').onclick = function () { overlay.hidden = false; renderPreview(); };
+    overlay.querySelector('#sof-preview-close').onclick = function () { overlay.hidden = true; };
+
+    panel.querySelector('#sof-copy').onclick = function () {
+      var data = collectData();
+
+      var assetLines = Object.keys(sessionAssets).map(function (key) {
+        return key + ': ' + sessionAssets[key];
+      });
+      panel.querySelector('#sof-assets-output').value = assetLines.length
+        ? assetLines.join('\n')
+        : '(no new dropped images in this scene — nothing to add)';
+
+      var sceneSnippet =
+        '<div class="scene" data-scene=\'' + JSON.stringify(data) + '\'>\n' +
+        '<div class="dialogue-box">\n' +
+        'Your passage text and [[Links->Target]] go here.\n' +
+        '</div>\n' +
+        '</div>';
+      panel.querySelector('#sof-scene-output').value = sceneSnippet;
+
+      try { navigator.clipboard.writeText(sceneSnippet); } catch (e) { /* textareas are there as a manual fallback */ }
+    };
+
+    toggle.onclick = function () { panel.hidden = !panel.hidden; };
+    panel.querySelector('#sof-builder-close').onclick = function () { panel.hidden = true; };
+  }
+
+  onReady(function () {
+    try { buildPanel(); } catch (e) { console.error('Sword of Faith: Scene Builder failed to load.', e); }
+  });
+})();
+
+:: StoryStylesheet [stylesheet]
+/* ============================================================
+   SWORD OF FAITH — Twine Story Stylesheet (Visual Novel Mode)
+   Paste this whole file into Twine's "Story Stylesheet".
+   Pair it with sword-of-faith-engine.js in "Story JavaScript".
+
+   Passages that don't use the .scene wrapper keep the original
+   full-page manuscript look below. Passages that do use it get
+   the background + sprite(s) + dialogue box layout.
+
+   You should not need to edit this file to add new scenes —
+   every scene's background, sprites, speaker, and label come
+   from that passage's own data-scene="{...}" attribute (built
+   either by hand or with the in-story 🛠 Scene Builder).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturCook:wght@700&display=swap');
+
+:root{
+  --parchment: #ECE0C4;
+  --parchment-rgb: 236, 224, 196;
+  --parchment-edge: #D9C596;
+  --ink: #2A2016;
+  --wine: #6E1220;
+  --wine-dark: #430C15;
+  --gold: #B8892B;
+  --gold-bright: #E8C572;
+  --iron: #241C14;
+
+  --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'EB Garamond', 'Georgia', serif;
+  --font-blackletter: 'UnifrakturCook', serif;
+
+  --dialogue-width: 78%;
+  --dialogue-max-width: 920px;
+  --dialogue-max-height: 42vh;
+  --dialogue-opacity: 0.97;
+  --dialogue-radius: 16px;
+
+  --sprite-height: 82vh;
+  --sprite-active-opacity: 1;
+  --sprite-inactive-opacity: 0.4;
+}
+
+/* ============================================================
+   BASE (manuscript mode — passages without a .scene wrapper)
+   ============================================================ */
+html, body, tw-story {
+  background-color: var(--iron);
+  background-image:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%),
+    linear-gradient(180deg, #241b12, #14100b);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+tw-passage {
+  position: relative;
+  display: block;
+  max-width: 720px;
+  margin: 4vh auto;
+  padding: 3.2rem 3.6rem;
+  background: var(--parchment);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 1.12rem;
+  border: 2px solid var(--gold);
+  outline: 8px solid var(--iron);
+  outline-offset: -20px;
+  box-shadow: 0 0 0 1px var(--parchment-edge) inset, 0 25px 60px rgba(0,0,0,0.55);
+}
+tw-passage::before, tw-passage::after {
+  content: "❦"; position: absolute; font-family: var(--font-heading);
+  font-size: 1.4rem; color: var(--gold); opacity: 0.8;
+}
+tw-passage::before { top: 10px; left: 14px; }
+tw-passage::after   { bottom: 10px; right: 14px; transform: rotate(180deg); }
+
+tw-passage h1, tw-passage h2, tw-passage h3 {
+  font-family: var(--font-heading);
+  color: var(--wine-dark);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 0.3rem;
+  margin-top: 2rem;
+}
+tw-passage > p:first-of-type::first-letter {
+  font-family: var(--font-blackletter);
+  font-size: 3.4rem;
+  float: left;
+  line-height: 0.8;
+  padding: 0.05em 0.12em 0 0;
+  color: var(--wine);
+  text-shadow: 1px 1px 0 var(--gold);
+}
+tw-passage hr {
+  border: none; height: 14px; margin: 2.4rem auto; width: 65%;
+  position: relative;
+  background: linear-gradient(90deg, transparent 0%, var(--iron) 10%, var(--iron) 90%, transparent 100%);
+  clip-path: polygon(0% 50%, 8% 25%, 92% 25%, 100% 50%, 92% 75%, 8% 75%);
+}
+tw-passage hr::before { content:""; position:absolute; left:50%; top:50%; width:4px; height:34px; background:var(--gold); transform:translate(-50%,-50%); }
+tw-passage hr::after  { content:""; position:absolute; left:50%; top:50%; width:34px; height:4px; background:var(--gold); transform:translate(-50%,-50%); }
+
+tw-passage a, tw-passage tw-link, .dialogue-box a {
+  font-family: var(--font-heading);
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding: 0 0.15em;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+tw-passage a::before, tw-passage tw-link::before, .dialogue-box a::before {
+  content: "❖ "; color: var(--gold); font-size: 0.8em;
+}
+@keyframes torchFlicker {
+  0%, 100% { text-shadow: 0 0 4px rgba(232,197,114,0.5); }
+  50%      { text-shadow: 0 0 10px rgba(232,197,114,0.9); }
+}
+tw-passage a:hover, tw-passage tw-link:hover, tw-passage a:focus-visible,
+.dialogue-box a:hover, .dialogue-box a:focus-visible {
+  color: var(--gold-bright);
+  border-color: var(--wine);
+  animation: torchFlicker 1.4s ease-in-out infinite;
+  outline: none;
+}
+tw-passage a:visited, .dialogue-box a:visited { color: #8a6a4a; }
+@media (prefers-reduced-motion: reduce) {
+  tw-passage a:hover, .dialogue-box a:hover { animation: none; text-shadow: 0 0 6px rgba(232,197,114,0.8); }
+}
+
+/* ============================================================
+   VISUAL NOVEL MODE — background + sprite(s) + dialogue box
+   ============================================================ */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 35%, rgba(20,15,10,0.55) 100%),
+    var(--scene-bg, linear-gradient(180deg, #2b2f3a, #171313));
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* Any number of sprites can live in here — the engine builds
+   one <img class="sprite"> per entry in a passage's data-scene. */
+.sprite-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sprite {
+  position: absolute;
+  bottom: 0;
+  height: var(--sprite-height);
+  width: auto;
+  object-fit: contain;
+  opacity: var(--sprite-inactive-opacity);
+  filter: grayscale(0.35) brightness(0.75);
+  transition: opacity 0.5s ease, filter 0.5s ease, transform 0.5s ease, left 0.4s ease;
+}
+.sprite.active {
+  opacity: var(--sprite-active-opacity);
+  filter: none;
+  transform: translateY(0) scale(1.015);
+}
+.sprite.pos-center { left: 50%; transform: translateX(-50%); }
+.sprite.pos-center.active { transform: translateX(-50%) scale(1.015); }
+.sprite.pos-left   { left: 8%; }
+.sprite.pos-right  { right: 8%; }
+/* custom percentage positions are set inline by the engine/builder */
+
+.dialogue-box {
+  position: relative;
+  z-index: 2;
+  width: min(var(--dialogue-width), var(--dialogue-max-width));
+  max-height: var(--dialogue-max-height);
+  overflow-y: auto;
+  margin-bottom: 4vh;
+  padding: 1.7rem 2.4rem 1.9rem;
+  background: rgba(var(--parchment-rgb), var(--dialogue-opacity));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.4vw + 0.9rem, 1.15rem);
+  line-height: 1.7;
+  border: 2px solid var(--gold);
+  border-radius: var(--dialogue-radius);
+  box-shadow: 0 0 0 8px var(--iron), 0 0 0 9px var(--parchment-edge), 0 20px 45px rgba(0,0,0,0.55);
+}
+.dialogue-box p { max-width: 62ch; margin: 0 0 0.85rem; }
+.dialogue-box p:last-child { margin-bottom: 0; }
+.dialogue-box .passage-label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+  opacity: 0.65;
+  margin: 0 0 0.9rem;
+}
+.dialogue-box a {
+  display: inline-block;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+}
+.dialogue-box::-webkit-scrollbar { width: 8px; }
+.dialogue-box::-webkit-scrollbar-track { background: transparent; }
+.dialogue-box::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+@media (max-width: 640px) {
+  :root {
+    --dialogue-width: 94%;
+    --dialogue-max-height: 48vh;
+    --sprite-height: 68vh;
+  }
+  .dialogue-box { padding: 1.3rem 1.4rem 1.5rem; }
+}
+
+\::selection { background: var(--wine); color: var(--gold-bright); }
+\::-webkit-scrollbar { width: 12px; }
+\::-webkit-scrollbar-track { background: var(--iron); }
+\::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--wine-dark));
+  border-radius: 6px;
+  border: 2px solid var(--iron);
+}
+
+/* ============================================================
+   SCENE BUILDER — author-only tool, not story content.
+   Deliberately plain/utilitarian so it never reads as "in world."
+   ============================================================ */
+#sof-builder-toggle {
+  position: fixed;
+  bottom: 18px; right: 18px;
+  z-index: 2000;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--iron);
+  color: var(--gold-bright);
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+#sof-builder-toggle:hover { background: var(--wine-dark); }
+
+#sof-builder-panel {
+  position: fixed;
+  bottom: 74px; right: 18px;
+  z-index: 2000;
+  width: 320px;
+  max-height: 78vh;
+  overflow-y: auto;
+  background: #1c1712;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  color: #e8dcc0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.82rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+.sof-builder-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(184,137,43,0.4);
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+}
+.sof-builder-header button {
+  background: none; border: none; color: #e8dcc0; cursor: pointer; font-size: 0.9rem;
+}
+.sof-builder-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.sof-field { display: flex; flex-direction: column; gap: 6px; }
+.sof-field > label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
+.sof-field > label.sof-label-note { text-transform: none; letter-spacing: normal; font-size: 0.7rem; line-height: 1.35; color: #c9b98a; }
+.sof-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: stretch; }
+
+/* one sprite's controls (id/position) + its own drop zone underneath */
+.sof-card {
+  border: 1px solid #4a3c28;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sof-card-top { display: flex; gap: 4px; flex-wrap: wrap; }
+
+#sof-builder-panel input[type="text"],
+#sof-builder-panel select {
+  flex: 1;
+  min-width: 0;
+  background: #2a2119;
+  border: 1px solid #4a3c28;
+  color: #e8dcc0;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+}
+.sof-sprite-custom { max-width: 60px; flex: 0 0 60px; }
+.sof-remove {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid #6a3a3a;
+  color: #d38f8f;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+/* drag-and-drop image zones — used for both backgrounds and sprites */
+.sof-drop {
+  position: relative;
+  flex: 1;
+  min-height: 56px;
+  border: 1px dashed var(--gold);
+  border-radius: 6px;
+  background-color: #241c14;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.sof-drop.drag-over { border-color: var(--gold-bright); background-color: #3a2c1c; }
+.sof-drop-label {
+  width: 100%;
+  font-size: 0.68rem;
+  text-align: center;
+  padding: 4px 6px;
+  color: var(--gold-bright);
+  background: rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+.sof-drop.has-image .sof-drop-label { background: rgba(0,0,0,0.6); }
+.sof-drop.loading { opacity: 0.6; }
+.sof-add {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px dashed var(--gold);
+  color: var(--gold-bright);
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+#sof-builder-panel input[type="range"] { width: 100%; }
+
+.sof-checks { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.sof-hint { font-size: 0.72rem; color: #8a7a5c; font-style: italic; }
+.sof-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #e8dcc0;
+  cursor: pointer;
+}
+.sof-check input { accent-color: var(--gold); cursor: pointer; }
+.sof-builder-actions { display: flex; gap: 8px; }
+.sof-builder-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--wine-dark);
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+.sof-builder-actions button:hover { background: var(--wine); }
+#sof-assets-output,
+#sof-scene-output {
+  width: 100%;
+  background: #14100b;
+  color: #b8892b;
+  border: 1px solid #4a3c28;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  padding: 8px;
+  resize: vertical;
+}
+
+#sof-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+}
+#sof-preview-overlay .scene { position: absolute; inset: 0; }
+.sof-preview-hint {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  border-top: 1px dashed var(--gold);
+  padding-top: 0.6rem;
+  margin-top: 0.6rem !important;
+}
+#sof-preview-close {
+  position: fixed;
+  top: 18px; right: 18px;
+  z-index: 3001;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  background: var(--iron);
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
